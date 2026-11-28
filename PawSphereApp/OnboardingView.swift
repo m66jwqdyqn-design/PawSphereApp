@@ -19,10 +19,7 @@ struct OnboardingView: View {
         "Care, Connect, Find All in One Place",
         "Better Care, Happier Pets"
     ]
-    
-    let green = Color(red: 0.10, green: 0.35, blue: 0.27)
-    let cream = Color(red: 1.0, green: 0.98, blue: 0.95)
-    
+        
     
     var body: some View {
         
@@ -30,7 +27,8 @@ struct OnboardingView: View {
             GeometryReader { geo in
                 
                 ZStack {
-                    cream.ignoresSafeArea()
+                  Color("backgroundColor")
+                        .ignoresSafeArea()
                     
                     VStack(spacing: 0) {
                         
@@ -45,15 +43,15 @@ struct OnboardingView: View {
                                 
                                 HStack(spacing: 5) {
                                     Circle()
-                                        .fill(green)
+                                        .fill(Color("PrimaryColor"))
                                         .frame(width: 8, height: 8)
                                     
                                     Circle()
-                                        .stroke(green, lineWidth: 1)
+                                        .stroke(Color("PrimaryColor"), lineWidth: 1)
                                         .frame(width: 8, height: 8)
                                     
                                     Circle()
-                                        .stroke(green, lineWidth: 1)
+                                        .stroke(Color("PrimaryColor"), lineWidth: 1)
                                         .frame(width: 8, height: 8)
                                 }
                                 
@@ -66,7 +64,7 @@ struct OnboardingView: View {
                                         .font(.system(size: 27))
                                 }
                             }
-                            .foregroundColor(green)
+                            .foregroundColor(Color("PrimaryColor"))
                             .padding(.horizontal, 25)
                             .padding(.top, 15)
                             
@@ -82,13 +80,13 @@ struct OnboardingView: View {
                                     weight: .bold,
                                     design: .serif
                                 ))
-                                .foregroundColor(green)
+                                .foregroundColor(Color("PrimaryColor"))
                             
                             Spacer()
                             
                             Text("All for a Happier Pet Life")
                                 .font(.system(size: 18))
-                                .foregroundColor(green)
+                                .foregroundColor(Color("PrimaryColor"))
                             
                             Spacer()
                             
@@ -121,7 +119,7 @@ struct OnboardingView: View {
                                     weight: .regular,
                                     design: .serif
                                 ))
-                                .foregroundColor(green)
+                                .foregroundColor(Color("PrimaryColor"))
                                 .multilineTextAlignment(.leading)
                                 .frame(
                                     maxWidth: .infinity,
@@ -137,8 +135,8 @@ struct OnboardingView: View {
                                     Circle()
                                         .fill(
                                             page == number
-                                            ? green
-                                            : green.opacity(0.25)
+                                            ? Color("PrimaryColor")
+                                            : Color("PrimaryColor").opacity(0.25)
                                         )
                                         .frame(width: 8, height: 8)
                                 }
@@ -160,7 +158,7 @@ struct OnboardingView: View {
                                     .foregroundColor(.white)
                                     .padding(.horizontal, 25)
                                     .frame(height: 42)
-                                    .background(green)
+                                    .background(Color("PrimaryColor"))
                                     .cornerRadius(25)
                                 }
                                 .padding(.top, 18)
@@ -181,7 +179,7 @@ struct OnboardingView: View {
                                             .font(.system(size: 27))
                                     }
                                 }
-                                .foregroundColor(green)
+                                .foregroundColor(Color("PrimaryColor"))
                                 .padding(.horizontal, 25)
                                 .padding(.top, 35)
                                 
@@ -196,7 +194,7 @@ struct OnboardingView: View {
                                 size: 17,
                                 design: .serif
                             ))
-                            .foregroundColor(green)
+                            .foregroundColor(Color("PrimaryColor"))
                             .underline()
                             .padding(.top, 12)
                             

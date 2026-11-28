@@ -79,7 +79,7 @@ struct SignUpView: View {
                 .frame(height: 10)
             
             HStack{
-                Image(systemName: "lock")
+                Image(systemName: "checkmark.shield")
                     .foregroundColor(Color("PrimaryColor"))
             SecureField("Confirm Password", text: $passwordConfirmation)
                 
