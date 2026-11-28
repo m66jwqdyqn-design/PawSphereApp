@@ -25,10 +25,16 @@ struct SignUpView: View {
 
         VStack(spacing: 20){
             
+            Spacer()
+                .frame(height: 10)
+            
             Text("Sign Up")
                 .foregroundColor(Color("PrimaryColor"))
                 .font(.system(.largeTitle, design: .serif))
                 .bold()
+            
+            Spacer()
+                .frame(height: 10)
             
             HStack{
                 Image(systemName: "envelope")
@@ -38,35 +44,57 @@ struct SignUpView: View {
                     .autocapitalization(.none)
             }
             .padding()
-            .background(Color("backgroundColor"))
-            .cornerRadius(18)
-            .overlay(RoundedRectangle(cornerRadius: 18).stroke(Color("PrimaryColor"), lineWidth: 1))
+            .background(
+                RoundedRectangle(cornerRadius: 18)
+                    .stroke(Color("PrimaryColor"), lineWidth: 1))
             
+            Spacer()
+                .frame(height: 10)
             
             HStack{
                 Image(systemName: "person")
                     .foregroundColor(Color("PrimaryColor"))
-            TextField("Username", text: $username)
+                TextField("Username", text: $username)
+            }
+            .padding()
+            .background(
+                RoundedRectangle(cornerRadius: 18)
+                    .stroke(Color("PrimaryColor"), lineWidth: 1))
+            
+            Spacer()
+                .frame(height: 10)
+            
+            HStack{
+                Image(systemName: "lock")
+                    .foregroundColor(Color("PrimaryColor"))
+                SecureField("Password", text: $password)
+                
+            }
+            .padding()
+            .background(
+                RoundedRectangle(cornerRadius: 18)
+                    .stroke(Color("PrimaryColor"), lineWidth: 1))
+            
+            Spacer()
+                .frame(height: 10)
+            
+            HStack{
+                Image(systemName: "lock")
+                    .foregroundColor(Color("PrimaryColor"))
+            SecureField("Confirm Password", text: $passwordConfirmation)
+                
         }
                 .padding()
-                .background(Color("backgroundColor"))
-                .cornerRadius(18)
-                .overlay(RoundedRectangle(cornerRadius: 18).stroke(Color("PrimaryColor"), lineWidth: 1))
-            
-            SecureField("Password", text: $password)
-                .textFieldStyle(.roundedBorder)
-                .foregroundColor(Color("PrimaryColor"))
-                .padding()
-            
-            SecureField("Confirm Password", text: $passwordConfirmation)
-                .textFieldStyle(.roundedBorder)
-                .foregroundColor(Color("PrimaryColor"))
-                .padding()
+                .background(
+                    RoundedRectangle(cornerRadius: 18)
+                        .stroke(Color("PrimaryColor"), lineWidth: 1))
+            Spacer()
+                .frame(height: 10)
             Button {
                 register()
             } label: {
                 Text("Create Account")
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Color("backgroundColor"))
                     .frame(maxWidth: .infinity)
                     .frame(height: 45)
                     .background(Color("PrimaryColor"))

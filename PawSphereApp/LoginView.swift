@@ -17,28 +17,48 @@ struct LoginView: View {
     @State var message: String = ""
     @State private var isLoggedIn = false
     
-    let green = Color(red: 0.10, green: 0.35, blue: 0.27)
-
     var body: some View {
 
         VStack(spacing: 20) {
+            
+            Spacer()
+                .frame(height: 10)
+            
             Text("Login")
-                .foregroundColor(green)
+                .foregroundColor(Color("PrimaryColor"))
                 .font(.system(.largeTitle, design: .serif))
-        
+                .bold()
+            
+            Spacer()
+                .frame(height: 10)
+            
+            HStack{
+                Image(systemName: "envelope")
+                    .foregroundColor(Color("PrimaryColor"))
+                    .padding(.leading, 5)
             TextField("Email", text: $email)
-                .textInputAutocapitalization(.never)
-                .textFieldStyle(.roundedBorder)
-                .autocorrectionDisabled()
-                .background(Color(.secondarySystemBackground))
-                .cornerRadius(8)
-                .padding()
-
+        }
+            .padding()
+            .background(
+                RoundedRectangle(cornerRadius: 18)
+                    .stroke(Color("PrimaryColor"), lineWidth: 1))
             
-            
+            Spacer()
+                .frame(height: 10)
+                
+            HStack{
+                Image(systemName: "lock")
+                    .foregroundColor(Color("PrimaryColor"))
+                    .padding(.leading, 5)
             SecureField("Password", text: $password)
-                .textFieldStyle(.roundedBorder)
-                .padding()
+        }
+            .padding()
+            .background(
+                RoundedRectangle(cornerRadius: 18)
+                    .stroke(Color("PrimaryColor"), lineWidth: 1))
+            Spacer()
+                .frame(height: 10)
+            
             Button {
 
                 if email.isEmpty || password.isEmpty {
@@ -62,10 +82,10 @@ struct LoginView: View {
             } label: {
 
                 Text("Login")
-                    .foregroundColor(.white)
+                    .foregroundColor(Color("backgroundColor"))
                     .frame(maxWidth: .infinity)
                     .frame(height: 45)
-                    .background(green)
+                    .background(Color("PrimaryColor"))
                     .clipShape(Capsule())
             }
             Text(message)
@@ -88,9 +108,7 @@ struct LoginView: View {
         .padding()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(
-            Color("backgroundColor")
-                .ignoresSafeArea()
-        )
+            Color("backgroundColor"))
         .navigationDestination(isPresented: $isLoggedIn){
             MainTabView()
                 .navigationBarBackButtonHidden(true)
