@@ -14,20 +14,48 @@ struct RegisterTabView: View {
 
     var body: some View {
 
-        VStack(spacing: 25){
-            Picker("Acount", selection: $selectedTab){
-                Text("Sign Up").tag(0)
-                Text("Login").tag(1)
+        VStack(spacing: 0){
+            HStack(spacing: 0)
+            {
+                Button
+                {
+                    selectedTab = 0
+                }label: {
+                    VStack(spacing: 10) {
+                        Text("Sign Up")
+                            .font(.headline)
+                            .foregroundColor(selectedTab == 0 ? green : .gray)
+                        Rectangle()
+                            .fill(selectedTab == 0 ? green : .clear)
+                            .frame(height: 3)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+                Button
+                {
+                    selectedTab = 1
+                }label: {
+                    VStack(spacing: 10) {
+                        Text("Log In")
+                            .font(.headline)
+                            .foregroundColor(selectedTab == 1 ? green : .gray)
+                        Rectangle()
+                            .fill(selectedTab == 1 ? green : .clear)
+                            .frame(height: 3)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+                
+                
             }
-            .pickerStyle(.segmented)
-            .padding(.horizontal, 20)
+            .padding(.horizontal, 25)
             
             if selectedTab == 0 {
                 SignUpView()
             } else {
                 LoginView()
             }
-            Spacer()
+            
 
         }
         .background(

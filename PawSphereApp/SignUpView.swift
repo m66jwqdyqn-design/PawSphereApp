@@ -20,40 +20,47 @@ struct SignUpView: View {
     @State private var message = ""
     @State private var isRegistered = false
     
-    let green = Color(red: 0.10, green: 0.35, blue: 0.27)
 
     var body: some View {
 
         VStack(spacing: 20){
-
+            
             Text("Sign Up")
-                .foregroundColor(green)
+                .foregroundColor(Color("PrimaryColor"))
                 .font(.system(.largeTitle, design: .serif))
                 .bold()
-            TextField("Email", text: $email)
-                .textFieldStyle(.roundedBorder)
-                .foregroundColor(.gray)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .keyboardType(.emailAddress)
-                .textContentType(UITextContentType.emailAddress)
-                .padding()
             
+            HStack{
+                Image(systemName: "envelope")
+                    .foregroundColor(Color("PrimaryColor"))
+                TextField("Email", text: $email)
+                    .keyboardType(.emailAddress)
+                    .autocapitalization(.none)
+            }
+            .padding()
+            .background(Color("backgroundColor"))
+            .cornerRadius(18)
+            .overlay(RoundedRectangle(cornerRadius: 18).stroke(Color("PrimaryColor"), lineWidth: 1))
+            
+            
+            HStack{
+                Image(systemName: "person")
+                    .foregroundColor(Color("PrimaryColor"))
             TextField("Username", text: $username)
-                .textFieldStyle(.roundedBorder)
-                .foregroundColor(.gray)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
+        }
                 .padding()
+                .background(Color("backgroundColor"))
+                .cornerRadius(18)
+                .overlay(RoundedRectangle(cornerRadius: 18).stroke(Color("PrimaryColor"), lineWidth: 1))
             
             SecureField("Password", text: $password)
                 .textFieldStyle(.roundedBorder)
-                .foregroundColor(green)
+                .foregroundColor(Color("PrimaryColor"))
                 .padding()
             
             SecureField("Confirm Password", text: $passwordConfirmation)
                 .textFieldStyle(.roundedBorder)
-                .foregroundColor(green)
+                .foregroundColor(Color("PrimaryColor"))
                 .padding()
             Button {
                 register()
@@ -62,7 +69,7 @@ struct SignUpView: View {
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
                     .frame(height: 45)
-                    .background(green)
+                    .background(Color("PrimaryColor"))
                     .clipShape(Capsule())
             }
             Text(message)
@@ -85,10 +92,8 @@ struct SignUpView: View {
         }
         .padding()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(
-            Color("backgroundColor")
-                .ignoresSafeArea()
-        )
+        .background(Color("backgroundColor"))
+    
         .navigationDestination(isPresented: $isRegistered) {
             MainTabView()
                 .navigationBarBackButtonHidden(true)
