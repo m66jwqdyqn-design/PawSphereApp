@@ -9,8 +9,6 @@ import SwiftUI
 import SwiftData
 
 struct HomeView: View {
-
-    @AppStorage("username") private var username = "Pet Owner"
     @AppStorage("isDarkMode")private var isDarkMode = false
     @Query private var users: [User]
     @Query private var pets: [Pet]
@@ -57,9 +55,13 @@ struct HomeView: View {
                                 .font(.system(.largeTitle, design: .serif))
                                 .bold()
                             //nav
+                            Spacer()
+                            Image(systemName: "bell")
+                                .font(.system(size: 24))
+                                .foregroundStyle(primaryGreen)
                         }
                         VStack(alignment: .leading,spacing: 5) {
-                            Text("Hello, \(username)")
+                            Text("Hello, \(users.first?.username ?? "")")
                                 .foregroundColor(primaryGreen)
                                 .font(.system(.largeTitle, design: .serif))
                                 .bold()
@@ -98,7 +100,7 @@ struct HomeView: View {
                                                 .background(lightGreen)
                                                 .clipShape(Circle())
                                             VStack(alignment: .leading ,spacing: 4){
-                                                Text(pet.name)
+                                                Text(pet.petName)
                                                     .font(.system(.headline, design: .serif))
                                                     .bold()
                                                     .foregroundColor(primaryGreen)
@@ -113,6 +115,9 @@ struct HomeView: View {
                                                 .foregroundColor(.gray)
                                             
                                         }
+                                        .padding(12)
+                                        .background(cardColor)
+                                        .cornerRadius(15)
                                     }
                                 }
                             }
@@ -203,14 +208,16 @@ struct HomeView: View {
                                     .foregroundColor(primaryGreen)
                             }
                         }
-                        if let booking = bookings.first {
+                        if let booking = bookings.first(where: {
+                            $0.bookingDate >= Date()
+                        }){
                             NavigationLink(destination: EditBookingView(booking: booking)) {
                                 HStack(spacing: 15){
                                     Image(systemName: "calendar")
                                         .font(Font.system(size: 24))
                                         .foregroundStyle(primaryGreen)
                                     VStack(alignment: .leading ,spacing: 8){
-                                        Text("\(booking.petName) · \(booking.service)")
+                                        Text("\(booking.pet.petName) · \(booking.service.serviceName)")
                                             .font(.system(size: 16))
                                             .bold()
                                             .foregroundColor(primaryGreen)
@@ -251,6 +258,8 @@ struct HomeView: View {
                                     .cornerRadius(16)
                         }
                     }
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 15)
                     }
                 }
             }
