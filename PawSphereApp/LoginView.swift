@@ -31,31 +31,33 @@ struct LoginView: View {
             
             Spacer()
                 .frame(height: 10)
-            
+            //Email
             HStack{
                 Image(systemName: "envelope")
                     .foregroundColor(Color("PrimaryColor"))
                     .padding(.leading, 5)
             TextField("Email", text: $email)
         }
-            .padding()
-            .background(
-                RoundedRectangle(cornerRadius: 18)
-                    .stroke(Color("PrimaryColor"), lineWidth: 1))
+                .padding()
+                .background(Color(.white))
+                .cornerRadius(18)
+                    .overlay(RoundedRectangle(cornerRadius: 18)
+                        .stroke(Color("PrimaryColor"), lineWidth: 1))
             
             Spacer()
                 .frame(height: 10)
-                
+              //Password
             HStack{
                 Image(systemName: "lock")
                     .foregroundColor(Color("PrimaryColor"))
                     .padding(.leading, 5)
             SecureField("Password", text: $password)
         }
-            .padding()
-            .background(
-                RoundedRectangle(cornerRadius: 18)
-                    .stroke(Color("PrimaryColor"), lineWidth: 1))
+                .padding()
+                .background(Color(.white))
+                .cornerRadius(18)
+                    .overlay(RoundedRectangle(cornerRadius: 18)
+                        .stroke(Color("PrimaryColor"), lineWidth: 1))
             Spacer()
                 .frame(height: 10)
             

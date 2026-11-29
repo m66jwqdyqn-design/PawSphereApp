@@ -35,7 +35,7 @@ struct SignUpView: View {
             
             Spacer()
                 .frame(height: 10)
-            
+            //Email
             HStack{
                 Image(systemName: "envelope")
                     .foregroundColor(Color("PrimaryColor"))
@@ -44,26 +44,28 @@ struct SignUpView: View {
                     .autocapitalization(.none)
             }
             .padding()
-            .background(
-                RoundedRectangle(cornerRadius: 18)
+            .background(Color(.white))
+            .cornerRadius(18)
+                .overlay(RoundedRectangle(cornerRadius: 18)
                     .stroke(Color("PrimaryColor"), lineWidth: 1))
             
             Spacer()
                 .frame(height: 10)
-            
+            //Username
             HStack{
                 Image(systemName: "person")
                     .foregroundColor(Color("PrimaryColor"))
                 TextField("Username", text: $username)
             }
             .padding()
-            .background(
-                RoundedRectangle(cornerRadius: 18)
+            .background(Color(.white))
+            .cornerRadius(18)
+                .overlay(RoundedRectangle(cornerRadius: 18)
                     .stroke(Color("PrimaryColor"), lineWidth: 1))
             
             Spacer()
                 .frame(height: 10)
-            
+            //Password
             HStack{
                 Image(systemName: "lock")
                     .foregroundColor(Color("PrimaryColor"))
@@ -71,23 +73,25 @@ struct SignUpView: View {
                 
             }
             .padding()
-            .background(
-                RoundedRectangle(cornerRadius: 18)
-                    .stroke(Color("PrimaryColor"), lineWidth: 1))
+            .background(Color.white)
+            .cornerRadius(18)
+                    .overlay(RoundedRectangle(cornerRadius: 18)
+                        .stroke(Color("PrimaryColor"), lineWidth: 1))
             
             Spacer()
                 .frame(height: 10)
-            
+            //Confirm Password
             HStack{
                 Image(systemName: "checkmark.shield")
                     .foregroundColor(Color("PrimaryColor"))
             SecureField("Confirm Password", text: $passwordConfirmation)
                 
         }
-                .padding()
-                .background(
-                    RoundedRectangle(cornerRadius: 18)
-                        .stroke(Color("PrimaryColor"), lineWidth: 1))
+            .padding()
+            .background(Color(.white))
+            .cornerRadius(18)
+                .overlay(RoundedRectangle(cornerRadius: 18)
+                    .stroke(Color("PrimaryColor"), lineWidth: 1))
             Spacer()
                 .frame(height: 10)
             Button {
