@@ -27,6 +27,7 @@ class User{
 @Model
 class Pet{
     var id: UUID
+    var user: User
     var petName: String
     var petType: String
     var gender: String
@@ -34,8 +35,9 @@ class Pet{
     var petAge: Int
     var petWeight: Double
     var petDescription: String
-    init(id: UUID, petName: String, petType: String, gender: String, petBreed: String, petAge: Int, petWeight: Double, petDescription: String) {
+    init(id: UUID, user: User, petName: String, petType: String, gender: String, petBreed: String, petAge: Int, petWeight: Double, petDescription: String) {
         self.id = UUID()
+        self.user = user
         self.petName = petName
         self.petType = petType
         self.gender = gender
@@ -148,4 +150,79 @@ class Product{
         self.isAvailable = isAvailable
     }
 
+}
+ 
+@Model
+class Booking{
+    var id: UUID
+    var pet: Pet
+    var service: Service
+    var bookingDate: Date
+    var bookingStatus: String
+    var bookingNotes: String
+    
+    init(id: UUID, pet: Pet, service: Service, bookingDate: Date, bookingStatus: String, bookingNotes: String) {
+        self.id = UUID()
+        self.pet = pet
+        self.service = service
+        self.bookingDate = bookingDate
+        self.bookingStatus = bookingStatus
+        self.bookingNotes = bookingNotes
+    }
+}
+
+@Model
+class LostPet{
+    var id: UUID
+    var petName: String
+    var petType: String
+    var emirate: String
+    var area: String
+    var lastSeenDate: Date
+    var petDescription: String
+    var contactInfo: String
+    var reportDate: Date
+    var isFound: Bool
+    
+    init(id: UUID, petName: String, petType: String, emirate: String, area: String, lastSeenDate: Date, petDescription: String, contactInfo: String, reportDate: Date, isFound: Bool) {
+        self.id = UUID()
+        self.petName = petName
+        self.petType = petType
+        self.emirate = emirate
+        self.area = area
+        self.lastSeenDate = lastSeenDate
+        self.petDescription = petDescription
+        self.contactInfo = contactInfo
+        self.reportDate = reportDate
+        self.isFound = isFound
+    }
+    
+    
+}
+
+@Model
+class FoundPet{
+    var id: UUID
+    var petType: String
+    var petColor: String
+    var petSize: String
+    var emirate: String
+    var area: String
+    var foundDate: Date
+    var receivedDate: Date
+    var petDescription: String
+    var isClaimed: Bool
+    
+    init(id: UUID, petType: String, petColor: String, petSize: String, emirate: String, area: String, foundDate: Date, receivedDate: Date, petDescription: String, isClaimed: Bool) {
+        self.id = UUID()
+        self.petType = petType
+        self.petColor = petColor
+        self.petSize = petSize
+        self.emirate = emirate
+        self.area = area
+        self.foundDate = foundDate
+        self.receivedDate = receivedDate
+        self.petDescription = petDescription
+        self.isClaimed = isClaimed
+    }
 }

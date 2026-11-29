@@ -13,6 +13,17 @@ struct PawSphereApp: App {
         WindowGroup {
             OnboardingView()
         }
-        .modelContainer(for: User.self)
+        .modelContainer(for: [
+            User.self,
+            Pet.self,
+            HealthRecord.self,
+            Nutrition.self,
+            CareReminder.self,
+            Service.self,
+            Product.self,
+            Booking.self,
+            LostPet.self,
+            FoundPet.self
+        ])
     }
 }
