@@ -68,15 +68,132 @@ struct HomeView: View {
                                 .foregroundColor(.gray)
 
                             }
+                        HStack{
+                            Text("Your Pets")
+                                .foregroundColor(Color("PrimaryColor"))
+                                .font(.system(.subheadline, design: .serif))
+                                .bold()
                             
+                            Spacer()
+                            NavigationLink(destination: PetsView()){
+                                Text("View all")
+                                    .font(.system(size: 14))
+                                    .foregroundColor(Color("PrimaryColor"))
+                            }
+                        }
+                        if pets.isEmpty {
+                            Text("You have no pets yet")
+                                .font(.system(size: 14))
+                                .foregroundColor(.gray)
+                        } else {
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 10) {
+                                    ForEach(pets) { pet in
+                                        
+                                        HStack(spacing: 10){
+                                            Image(systemName: Image(systemName: "pawprint"))
+                                                .font(.system(size: 22))
+                                                        .foregroundColor(primaryGreen)
+                                                        .frame(width: 44, height: 44)
+                                                        .background(lightGreen)
+                                                        .clipShape(Circle())
+                                            VStack(alignment: .leading ,spacing: 4){
+                                                Text(pet.name)
+                                                    .font(.system(.headline, design: .serif))
+                                                    .bold()
+                                                    .foregroundColor(Color("PrimaryColor"))
+                                                Text("\(pet.petType) · \(pet.petAge) years")
+                                                    .font(.system(size: 14))
+                                                    .foregroundColor(.gray)
+                                                
+                                            }
+                                            Spacer()
+                                            Image(systemName: "chevron.right")
+                                                .font(.system(size: 14))
+                                                .foregroundColor(.gray)
+
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        
+                        Text("Explore PawSphere")
+                            .font(.system(size: 14))
+                            .foregroundStyle(primaryGreen)
+                        
+                        
+                    VStack(spacing: 10){
+                                HStack(spacing: 10){
+                            NavigationLink(destination: PetsView()){
+                                VStack(alignment: .leading, spacing: 12){
+                                    Image(systemName: "pawprint")
+                                        .font(.system(size: 24))
+                                    Text("My Pets")
+                                        .bold()
+                                }
+                                .foregroundColor(primaryGreen)
+                                            .frame(maxWidth: .infinity, alignment: .leading)
+                                            .padding()
+                                            .background(lightGreen)
+                                            .cornerRadius(15)
+                                    }
+                                    
+                                    NavigationLink(destination: PetCareView()){
+                                        VStack(alignment: .leading, spacing: 12){
+                                            Image(systemName: "heart")
+                                                .font(.system(size: 24))
+                                            Text("Pet Care")
+                                                .bold()
+                                        }
+                                        .foregroundColor(primaryGreen)
+                                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                                    .padding()
+                                                    .background(peach)
+                                                    .cornerRadius(15)
+                                    }
+                        }
+                       HStack(spacing: 10){
+                           NavigationLink(destination: ServicesView()){
+                               
+                               VStack(alignment:.leading, spacing: 15 ){
+                                   Image(systemName: "scissors")
+                                       .font(.system(size: 24))
+                                       Text("Store services")
+                                       .bold()
+                               }
+                               .foregroundColor(primaryGreen)
+                                           .frame(maxWidth: .infinity, alignment: .leading)
+                                           .padding()
+                                           .background(lightGreen)
+                                           .cornerRadius(15)
+                           }
+                           
+                           NavigationLink(destination:ProductsView()){
+                               VStack(alignment:.leading, spacing: 15 ){
+                                   Image(systemName: "cart")
+                                       .font(.system(size: 24))
+                                   Text("Products")
+                                       .bold()
+                               }
+                               .foregroundColor(primaryGreen)
+                                           .frame(maxWidth: .infinity, alignment: .leading)
+                                           .padding()
+                                           .background(peach)
+                                           .cornerRadius(15)
+                               
+                           }
+                        }
+                    }
                         }
                     }
                 }
             }
             .navigationTitle("PawSphere")
         }
+    
     }
-}
+
 
 #Preview {
     HomeView()
