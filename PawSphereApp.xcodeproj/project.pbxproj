@@ -6,8 +6,21 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		25A4821630BC9E3600794552 /* MyPetsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25A4821530BC9E3300794552 /* MyPetsView.swift */; };
+		25A4821830BC9E5000794552 /* EditBookingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25A4821730BC9E4900794552 /* EditBookingView.swift */; };
+		25A4821A30BC9E9C00794552 /* PetCareView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25A4821930BC9E9800794552 /* PetCareView.swift */; };
+		25A4821E30BC9EE400794552 /* ServicesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25A4821D30BC9EE200794552 /* ServicesView.swift */; };
+		25A4822030BC9EFE00794552 /* ProductsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25A4821F30BC9EFC00794552 /* ProductsView.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		2549B461309B1CF60040E3D3 /* PawSphereApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PawSphereApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		25A4821530BC9E3300794552 /* MyPetsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyPetsView.swift; sourceTree = "<group>"; };
+		25A4821730BC9E4900794552 /* EditBookingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditBookingView.swift; sourceTree = "<group>"; };
+		25A4821930BC9E9800794552 /* PetCareView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetCareView.swift; sourceTree = "<group>"; };
+		25A4821D30BC9EE200794552 /* ServicesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServicesView.swift; sourceTree = "<group>"; };
+		25A4821F30BC9EFC00794552 /* ProductsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -47,6 +60,11 @@
 			children = (
 				2578DC433081241900CD29B1 /* PawSphereApp */,
 				2549B461309B1CF60040E3D3 /* PawSphereApp.app */,
+				25A4821530BC9E3300794552 /* MyPetsView.swift */,
+				25A4821730BC9E4900794552 /* EditBookingView.swift */,
+				25A4821930BC9E9800794552 /* PetCareView.swift */,
+				25A4821D30BC9EE200794552 /* ServicesView.swift */,
+				25A4821F30BC9EFC00794552 /* ProductsView.swift */,
 			);
 			sourceTree = "<group>";
 		};
@@ -124,6 +142,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				25A4822030BC9EFE00794552 /* ProductsView.swift in Sources */,
+				25A4821830BC9E5000794552 /* EditBookingView.swift in Sources */,
+				25A4821A30BC9E9C00794552 /* PetCareView.swift in Sources */,
+				25A4821E30BC9EE400794552 /* ServicesView.swift in Sources */,
+				25A4821630BC9E3600794552 /* MyPetsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

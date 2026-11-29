@@ -171,7 +171,7 @@ struct HomeView: View {
                                     .foregroundColor(primaryGreen)
                                     .frame(maxWidth: .infinity, alignment: .leading)
                                     .padding()
-                                    .background(lightGreen)
+                                    .background(peach)
                                     .cornerRadius(15)
                                 }
                                 
@@ -185,7 +185,7 @@ struct HomeView: View {
                                     .foregroundColor(primaryGreen)
                                     .frame(maxWidth: .infinity, alignment: .leading)
                                     .padding()
-                                    .background(peach)
+                                    .background(lightGreen)
                                     .cornerRadius(15)
                                     
                                 }
