@@ -50,35 +50,35 @@ struct HomeView: View {
                 background
                     .ignoresSafeArea()
                 ScrollView {
-                    VStack {
+                    VStack (alignment: .leading, spacing: 20){
                         HStack{
                             Text("PawSphere")
-                                .foregroundColor(Color("PrimaryColor"))
+                                .foregroundColor(primaryGreen)
                                 .font(.system(.largeTitle, design: .serif))
                                 .bold()
                             //nav
                         }
-                        VStack(spacing: 5) {
+                        VStack(alignment: .leading,spacing: 5) {
                             Text("Hello, \(username)")
-                                .foregroundColor(Color("PrimaryColor"))
+                                .foregroundColor(primaryGreen)
                                 .font(.system(.largeTitle, design: .serif))
                                 .bold()
                             Text("A little care for every paw ")
                                 .font(.system(size: 15))
                                 .foregroundColor(.gray)
-
-                            }
+                            
+                        }
                         HStack{
                             Text("Your Pets")
-                                .foregroundColor(Color("PrimaryColor"))
-                                .font(.system(.subheadline, design: .serif))
+                                .foregroundColor(primaryGreen)
+                                .font(.system(size: 20))
                                 .bold()
                             
                             Spacer()
-                            NavigationLink(destination: PetsView()){
+                            NavigationLink(destination: MyPetsView()){
                                 Text("View all")
                                     .font(.system(size: 14))
-                                    .foregroundColor(Color("PrimaryColor"))
+                                    .foregroundColor(primaryGreen)
                             }
                         }
                         if pets.isEmpty {
@@ -91,17 +91,17 @@ struct HomeView: View {
                                     ForEach(pets) { pet in
                                         
                                         HStack(spacing: 10){
-                                            Image(systemName: Image(systemName: "pawprint"))
+                                            Image(systemName: "pawprint")
                                                 .font(.system(size: 22))
-                                                        .foregroundColor(primaryGreen)
-                                                        .frame(width: 44, height: 44)
-                                                        .background(lightGreen)
-                                                        .clipShape(Circle())
+                                                .foregroundColor(primaryGreen)
+                                                .frame(width: 44, height: 44)
+                                                .background(lightGreen)
+                                                .clipShape(Circle())
                                             VStack(alignment: .leading ,spacing: 4){
                                                 Text(pet.name)
                                                     .font(.system(.headline, design: .serif))
                                                     .bold()
-                                                    .foregroundColor(Color("PrimaryColor"))
+                                                    .foregroundColor(primaryGreen)
                                                 Text("\(pet.petType) · \(pet.petAge) years")
                                                     .font(.system(size: 14))
                                                     .foregroundColor(.gray)
@@ -111,7 +111,7 @@ struct HomeView: View {
                                             Image(systemName: "chevron.right")
                                                 .font(.system(size: 14))
                                                 .foregroundColor(.gray)
-
+                                            
                                         }
                                     }
                                 }
@@ -119,77 +119,142 @@ struct HomeView: View {
                         }
                         
                         Text("Explore PawSphere")
-                            .font(.system(size: 14))
+                            .font(.system(size: 20))
+                            .bold()
                             .foregroundStyle(primaryGreen)
                         
                         
-                    VStack(spacing: 10){
-                                HStack(spacing: 10){
-                            NavigationLink(destination: PetsView()){
-                                VStack(alignment: .leading, spacing: 12){
-                                    Image(systemName: "pawprint")
-                                        .font(.system(size: 24))
-                                    Text("My Pets")
-                                        .bold()
+                        VStack(spacing: 10){
+                            HStack(spacing: 10){
+                                NavigationLink(destination: MyPetsView()){
+                                    VStack(alignment: .leading, spacing: 12){
+                                        Image(systemName: "pawprint")
+                                            .font(.system(size: 24))
+                                        Text("My Pets")
+                                            .bold()
+                                    }
+                                    .foregroundColor(primaryGreen)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .padding()
+                                    .background(lightGreen)
+                                    .cornerRadius(15)
                                 }
-                                .foregroundColor(primaryGreen)
-                                            .frame(maxWidth: .infinity, alignment: .leading)
-                                            .padding()
-                                            .background(lightGreen)
-                                            .cornerRadius(15)
+                                
+                                NavigationLink(destination: PetCareView()){
+                                    VStack(alignment: .leading, spacing: 12){
+                                        Image(systemName: "heart")
+                                            .font(.system(size: 24))
+                                        Text("Pet Care")
+                                            .bold()
                                     }
+                                    .foregroundColor(primaryGreen)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .padding()
+                                    .background(peach)
+                                    .cornerRadius(15)
+                                }
+                            }
+                            HStack(spacing: 10){
+                                NavigationLink(destination: ServicesView()){
                                     
-                                    NavigationLink(destination: PetCareView()){
-                                        VStack(alignment: .leading, spacing: 12){
-                                            Image(systemName: "heart")
-                                                .font(.system(size: 24))
-                                            Text("Pet Care")
-                                                .bold()
-                                        }
-                                        .foregroundColor(primaryGreen)
-                                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                                    .padding()
-                                                    .background(peach)
-                                                    .cornerRadius(15)
+                                    VStack(alignment:.leading, spacing: 15 ){
+                                        Image(systemName: "scissors")
+                                            .font(.system(size: 24))
+                                        Text("Store services")
+                                            .bold()
                                     }
+                                    .foregroundColor(primaryGreen)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .padding()
+                                    .background(lightGreen)
+                                    .cornerRadius(15)
+                                }
+                                
+                                NavigationLink(destination:ProductsView()){
+                                    VStack(alignment:.leading, spacing: 15 ){
+                                        Image(systemName: "cart")
+                                            .font(.system(size: 24))
+                                        Text("Products")
+                                            .bold()
+                                    }
+                                    .foregroundColor(primaryGreen)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .padding()
+                                    .background(peach)
+                                    .cornerRadius(15)
+                                    
+                                }
+                            }
                         }
-                       HStack(spacing: 10){
-                           NavigationLink(destination: ServicesView()){
-                               
-                               VStack(alignment:.leading, spacing: 15 ){
-                                   Image(systemName: "scissors")
-                                       .font(.system(size: 24))
-                                       Text("Store services")
-                                       .bold()
-                               }
-                               .foregroundColor(primaryGreen)
-                                           .frame(maxWidth: .infinity, alignment: .leading)
-                                           .padding()
-                                           .background(lightGreen)
-                                           .cornerRadius(15)
-                           }
-                           
-                           NavigationLink(destination:ProductsView()){
-                               VStack(alignment:.leading, spacing: 15 ){
-                                   Image(systemName: "cart")
-                                       .font(.system(size: 24))
-                                   Text("Products")
-                                       .bold()
-                               }
-                               .foregroundColor(primaryGreen)
-                                           .frame(maxWidth: .infinity, alignment: .leading)
-                                           .padding()
-                                           .background(peach)
-                                           .cornerRadius(15)
-                               
-                           }
+                        
+                        HStack {
+                            
+                            Text("Next booking")
+                                .font(.system(size: 20))
+                                .bold()
+                                .foregroundColor(primaryGreen)
+                            
+                            Spacer()
+                            
+                            NavigationLink(destination: BookingsView()) {
+                                
+                                Text("View all")
+                                    .font(.system(size: 14))
+                                    .foregroundColor(primaryGreen)
+                            }
+                        }
+                        if let booking = bookings.first {
+                            NavigationLink(destination: EditBookingView(booking: booking)) {
+                                HStack(spacing: 15){
+                                    Image(systemName: "calendar")
+                                        .font(Font.system(size: 24))
+                                        .foregroundStyle(primaryGreen)
+                                    VStack(alignment: .leading ,spacing: 8){
+                                        Text("\(booking.petName) · \(booking.service)")
+                                            .font(.system(size: 16))
+                                            .bold()
+                                            .foregroundColor(primaryGreen)
+                                        Text(booking.bookingDate.formatted(
+                                            date: .abbreviated,
+                                            time: .shortened
+                                        ) )
+                                        .font(.system(size: 13))
+                                        .foregroundColor(.gray)
+                                    }
+                                    Spacer()
+                                }
+                                .padding()
+                                        .frame(height: 100)
+                                        .background(cardColor)
+                                        .cornerRadius(16)
+                                
+                            }
+                        }else {
+                            HStack(spacing: 15){
+                                Image(systemName: "calendar")
+                                    .font(Font.system(size: 24))
+                                    .foregroundStyle(primaryGreen)
+                                VStack(alignment: .leading ,spacing: 8){
+                                    Text("No upcoming bookings")
+                                        .font(.system(size: 16))
+                                        .bold()
+                                        .foregroundStyle(primaryGreen)
+                                    Text("Book a service for your pet")
+                                        .font(.system(size: 13))
+                                        .foregroundColor(.gray)
+                                }
+                                Spacer()
+                            }
+                            .padding()
+                                    .frame(height: 100)
+                                    .background(cardColor)
+                                    .cornerRadius(16)
                         }
                     }
-                        }
                     }
                 }
             }
-            .navigationTitle("PawSphere")
+        .navigationBarHidden(true)
         }
     
     }
