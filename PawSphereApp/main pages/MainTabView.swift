@@ -9,6 +9,7 @@
 import SwiftUI
 
 struct MainTabView: View {
+    
 
     var body: some View {
 
@@ -24,7 +25,7 @@ struct MainTabView: View {
                 LocationView()
             }
             .tabItem {
-                Image(systemName: "Location.fill")
+                Image(systemName: "map.fill")
                 Text("Location")
             }
             //LostAndFound
@@ -52,6 +53,7 @@ struct MainTabView: View {
                 Text("Profile")
             }
         }
+        .tint(Color("PrimaryColor"))
 
     }
 }

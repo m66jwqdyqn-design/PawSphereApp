@@ -174,6 +174,7 @@ class Booking{
 @Model
 class LostPet{
     var id: UUID
+    var user: User?
     var petName: String
     var petType: String
     var emirate: String
@@ -184,8 +185,9 @@ class LostPet{
     var reportDate: Date
     var isFound: Bool
     
-    init(id: UUID, petName: String, petType: String, emirate: String, area: String, lastSeenDate: Date, petDescription: String, contactInfo: String, reportDate: Date, isFound: Bool) {
+    init(id: UUID, user: User?, petName: String, petType: String, emirate: String, area: String, lastSeenDate: Date, petDescription: String, contactInfo: String, reportDate: Date, isFound: Bool) {
         self.id = UUID()
+        self.user = user
         self.petName = petName
         self.petType = petType
         self.emirate = emirate
@@ -203,6 +205,7 @@ class LostPet{
 @Model
 class FoundPet{
     var id: UUID
+    var user: User?
     var petType: String
     var petColor: String
     var petSize: String
@@ -213,8 +216,9 @@ class FoundPet{
     var petDescription: String
     var isClaimed: Bool
     
-    init(id: UUID, petType: String, petColor: String, petSize: String, emirate: String, area: String, foundDate: Date, receivedDate: Date, petDescription: String, isClaimed: Bool) {
+    init(id: UUID, user: User?, petType: String, petColor: String, petSize: String, emirate: String, area: String, foundDate: Date, receivedDate: Date, petDescription: String, isClaimed: Bool) {
         self.id = UUID()
+        self.user = user
         self.petType = petType
         self.petColor = petColor
         self.petSize = petSize
