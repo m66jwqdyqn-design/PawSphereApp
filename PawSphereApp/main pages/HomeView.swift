@@ -47,11 +47,30 @@ struct HomeView: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                Color("backgroundColor")
+                background
                     .ignoresSafeArea()
+                ScrollView {
+                    VStack {
+                        HStack{
+                            Text("PawSphere")
+                                .foregroundColor(Color("PrimaryColor"))
+                                .font(.system(.largeTitle, design: .serif))
+                                .bold()
+                            //nav
+                        }
+                        VStack(spacing: 5) {
+                            Text("Hello, \(username)")
+                                .foregroundColor(Color("PrimaryColor"))
+                                .font(.system(.largeTitle, design: .serif))
+                                .bold()
+                            Text("A little care for every paw ")
+                                .font(.system(size: 15))
+                                .foregroundColor(.gray)
 
-                VStack {
-                    Text("Home")
+                            }
+                            
+                        }
+                    }
                 }
             }
             .navigationTitle("PawSphere")
