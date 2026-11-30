@@ -87,13 +87,11 @@ struct LocationView: View {
                 .cornerRadius(20)
                 .onChange(of: branch) {
                     cameraPosition = .region(
-                                                MKCoordinateRegion(
-                                                    center: branch == "Dubai"
-                                                    ? dubai : sharjah,
-
-                                                    span: MKCoordinateSpan(
-                                                        latitudeDelta: 0.05,
-                                                        longitudeDelta: 0.05
+                        MKCoordinateRegion(
+                            center: branch == "Dubai" ? dubai : sharjah,
+                            span: MKCoordinateSpan(
+                                latitudeDelta: 0.05,
+                                longitudeDelta: 0.05
                                                     )
                                                 )
                                             )
@@ -112,7 +110,7 @@ struct LocationView: View {
                         Text("Daily - 9:00am - 6:00pm")
                             .foregroundColor(primaryGreen)
                         
-                        Text("Weekly - 9:00am - 6:00pm")
+                        Text("Weekend - 10:00am - 8:00pm")
                             .foregroundColor(primaryGreen)
                         Text(branch == "Dubai"
                              ? "Phone : +971 4 837 4119"
