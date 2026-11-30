@@ -68,15 +68,44 @@ struct AddLostPetView: View {
                     
                 }
                 .padding()
-                .background(Color(.white))
+                .background(cardColor)
                 .cornerRadius(18)
                     .overlay(RoundedRectangle(cornerRadius: 18)
-                        .stroke(Color("PrimaryColor"), lineWidth: 1))
+                        .stroke(Color(primaryGreen), lineWidth: 1))
             }
             .listRowBackground(cardColor)
             
-            TextField("Emirate", text: $emirate)
-            TextField("Area", text: $area)
+            Section("Last Seen Information") {
+                Picker("Emirate", selection: $emirate){
+                    Text("Dubai").tag( "Dubai")
+                    Text("Abu Dhabi").tag( "Abu Dhabi")
+                    Text("Ajman").tag( "Ajman")
+                    Text("Sharjah").tag( "Sharjah")
+                    Text("Ras al-Khaimah").tag( "Ras al-Khaimah")
+                    Text("Fujairah").tag( "Fujairah")
+                }
+                TextField("Area", text: $area)
+                DatePicker("Last Seen Date", selection: $lastSeenDate, in: ...Date(),
+                           displayedComponents: .date
+                )
+                TextField("Pet Description", text: $petDescription, axis: .vertical)
+                .padding()
+                .background(cardColor)
+                .cornerRadius(18)
+                    .overlay(RoundedRectangle(cornerRadius: 18)
+                        .stroke(Color(primaryGreen), lineWidth: 1))
+            }
+            .listRowBackground(cardColor)
+            
+            Section("Pet Status"){
+                Toggle(
+                    isFound ? "Found" : "Not Found",
+                    isOn: $isFound
+                    
+                )
+                .tint(primaryGreen)
+            }
+            .listRowBackground(cardColor)
             DatePicker("Last Seen Date", selection: $lastSeenDate)
             TextField("Pet Description", text: $petDescription)
         }
