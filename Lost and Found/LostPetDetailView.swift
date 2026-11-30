@@ -25,9 +25,30 @@ struct LostPetDetailView: View {
         }
     var body: some View {
         VStack(spacing: 20) {
-            Image(systemName: "pawprint.fill")
-                            .font(.system(size: 60))
-                            .foregroundStyle(primaryGreen)
+            if pet.petType == "Cat" {
+
+                Image(systemName: "cat.fill")
+                    .font(.system(size: 60))
+                    .foregroundStyle(primaryGreen)
+
+            } else if pet.petType == "Dog" {
+
+                Image(systemName: "dog.fill")
+                    .font(.system(size: 60))
+                    .foregroundStyle(primaryGreen)
+
+            } else if pet.petType == "Bird" {
+
+                Image(systemName: "bird.fill")
+                    .font(.system(size: 60))
+                    .foregroundStyle(primaryGreen)
+
+            } else {
+
+                Image(systemName: "pawprint.fill")
+                    .font(.system(size: 60))
+                    .foregroundStyle(primaryGreen)
+            }
 
                         Text(pet.petName)
                             .font(.largeTitle)
