@@ -25,7 +25,48 @@ struct LostPetDetailView: View {
         }
     var body: some View {
         VStack(spacing: 20) {
-            
+            Image(systemName: "pawprint.fill")
+                            .font(.system(size: 60))
+                            .foregroundStyle(primaryGreen)
+
+                        Text(pet.petName)
+                            .font(.largeTitle)
+                            .fontWeight(.bold)
+                            .foregroundStyle(primaryGreen)
+
+                        Text("Pet Type: \(pet.petType)")
+                            .foregroundStyle(primaryGreen)
+
+                        Text("Emirate: \(pet.emirate)")
+                            .foregroundStyle(primaryGreen)
+
+                        Text("Area: \(pet.area)")
+                            .foregroundStyle(primaryGreen)
+
+                        Text("Last Seen: \(pet.lastSeenDate.formatted(date: .abbreviated, time: .omitted))")
+                            .foregroundStyle(primaryGreen)
+
+                        Text("Description: \(pet.petDescription)")
+                            .foregroundStyle(primaryGreen)
+
+                        Text("Contact: \(pet.contactInfo)")
+                            .foregroundStyle(primaryGreen)
+
+                        Text("Report Date: \(pet.reportDate.formatted(date: .abbreviated, time: .omitted))")
+                            .foregroundStyle(primaryGreen)
+
+            Toggle(isOn: $pet.isFound) {
+                
+                Text("Is Found")
+                    .foregroundStyle(primaryGreen)
+            }
         }
+                        .tint(primaryGreen)
+        Text(pet.isFound ? "Found" : "Not Found")
+                        .foregroundStyle(
+                            pet.isFound ? .green : .red
+                        )
+        Spacer()
     }
+    
 }
