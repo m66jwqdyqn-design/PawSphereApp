@@ -54,6 +54,11 @@
 			path = "App Setup";
 			sourceTree = "<group>";
 		};
+		25A482DC30BDFF6200794552 /* Lost and Found */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "Lost and Found";
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -72,6 +77,7 @@
 			children = (
 				2578DC433081241900CD29B1 /* PawSphereApp */,
 				2549B461309B1CF60040E3D3 /* PawSphereApp.app */,
+				25A482DC30BDFF6200794552 /* Lost and Found */,
 				25A4822530BDCE4800794552 /* Bookings */,
 				25A4822730BDCE8C00794552 /* Pet Management */,
 				25A4822930BDCEBC00794552 /* Services & Products */,
@@ -102,6 +108,7 @@
 				25A4822930BDCEBC00794552 /* Services & Products */,
 				25A4823030BDCF3900794552 /* Models */,
 				25A4823230BDCF5A00794552 /* App Setup */,
+				25A482DC30BDFF6200794552 /* Lost and Found */,
 			);
 			name = PawSphereApp;
 			packageProductDependencies = (

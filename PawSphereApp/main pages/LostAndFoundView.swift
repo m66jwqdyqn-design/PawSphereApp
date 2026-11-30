@@ -41,11 +41,17 @@ struct LostAndFoundView: View {
                     .font(.system(.largeTitle,design: .serif))
                     .bold()
                     .foregroundStyle(primaryGreen)
-                    .frame(minWidth: .infinity, alignment: .leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal)
-                list{
+                
+                if lostPets.isEmpty {
+                    Text("No Lost Pets Found")
+                        .font(.system(size: 15))
+                        .foregroundStyle(.gray)
+                }
+                List{
                     ForEach(lostPets) { pet in
-                        NavigationLink(destination: PetDetailView(pet: pet)) {
+                        NavigationLink(destination: LostPetDetailView(pet: pet)) {
                             HStack {
                                 Image(systemName: "pawprint.fill")
                                     .font(.title2)
@@ -79,17 +85,35 @@ struct LostAndFoundView: View {
                     }
                     .onDelete(perform: delete)
                 }
+                .scrollContentBackground(.hidden)
                 Text("Swipe left to remove a report.")
                                     .font(.footnote)
                                     .foregroundStyle(.gray)
-
+                HStack(spacing: 16){
+                    NavigationLink(destination: AddLostPetView()){
+                        
+                        Label("Report Lost pet", systemImage: "plus")
+                            .frame(maxWidth: .infinity)
+                    }
+                         .buttonStyle(.borderedProminent)
+                         .tint(primaryGreen)
+                         .clipShape(Capsule())
+                    
+                    
                 }
-            
-            .navigationTitle("Lost & Found")
+                .padding(.horizontal)
+                .padding(.bottom, 12)
+                }
+            .background(background.ignoresSafeArea())
+            .navigationBarHidden(true)
         }
     }
-}
+    private func delete(at offsets: IndexSet) {
 
-#Preview {
-    LostAndFoundView()
-}
+            for index in offsets {
+
+                modelContext.delete(lostPets[index])
+            }
+        }
+    }
+
