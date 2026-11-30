@@ -99,7 +99,34 @@ struct LocationView: View {
                                             )
                         
                     }
+                    VStack(alignment: .leading, spacing: 10){
+                        Text("PawSphere - \(branch)")
+                            .font(.system(.title, design: .serif))
+                            .bold()
+                            .foregroundStyle(primaryGreen)
+                        Text(branch == "Dubai"
+                        ? "Al Barsha, Dubai"
+                             : "Al Majaz, Sharjah")
+                        .foregroundColor(.gray)
+                        
+                        Text("Daily - 9:00am - 6:00pm")
+                            .foregroundColor(primaryGreen)
+                        
+                        Text("Weekly - 9:00am - 6:00pm")
+                            .foregroundColor(primaryGreen)
+                        Text(branch == "Dubai"
+                             ? "Phone : +971 4 837 4119"
+                             : "Phone : +971 6 282 1119")
+                        .font(.system(size: 13))
+                        .foregroundColor(.gray)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding()
+                    .background(cardColor)
+                    .cornerRadius(20)
                 }
+                .padding(.horizontal, 20)
+                .padding(.vertical, 15)
             }
         }
     }
