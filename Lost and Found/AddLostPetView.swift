@@ -20,7 +20,6 @@ struct AddLostPetView: View {
     @State private var lastSeenDate: Date = Date()
     @State private var petDescription: String = ""
     @State private var contactInfo: String = ""
-    @State private var isFound: Bool = false
 
     @State private var showMissingAlert: Bool = false
     @State private var showSavedAlert: Bool = false
@@ -174,22 +173,7 @@ struct AddLostPetView: View {
                             .stroke(primaryGreen, lineWidth: 1)
                     )
 
-                Text("Pet Status")
-                    .font(.headline)
-                    .foregroundColor(primaryGreen)
-
-                Toggle(
-                    isFound ? "Found" : "Not Found",
-                    isOn: $isFound
-                )
-                .tint(primaryGreen)
-                .padding()
-                .background(cardColor)
-                .cornerRadius(18)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 18)
-                        .stroke(primaryGreen, lineWidth: 1)
-                )
+                
 
                 Button("Submit Report") {
 
@@ -213,7 +197,7 @@ struct AddLostPetView: View {
                             petDescription: petDescription,
                             contactInfo: contactInfo,
                             reportDate: Date(),
-                            isFound: isFound
+                            isFound: false
                         )
 
                         modelContext.insert(report)
