@@ -71,11 +71,26 @@ struct AddLostPetView: View {
 
                 Picker("Pet Type", selection: $petType) {
 
-                    Text("Cat").tag("Cat")
-                    Text("Dog").tag("Dog")
-                    Text("Bird").tag("Bird")
-                    Text("Other").tag("Other")
+                    Label("Cat", systemImage: "cat.fill")
+                        .tag("Cat")
+
+                    Label("Dog", systemImage: "dog.fill")
+                        .tag("Dog")
+
+                    Label("Bird", systemImage: "bird.fill")
+                        .tag("Bird")
+
+                    Label("Other", systemImage: "pawprint.fill")
+                        .tag("Other")
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding()
+                .background(cardColor)
+                .cornerRadius(18)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 18)
+                        .stroke(primaryGreen, lineWidth: 1)
+                )
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
                 .background(cardColor)
