@@ -60,13 +60,18 @@ struct LostPetDetailView: View {
                 Text("Is Found")
                     .foregroundStyle(primaryGreen)
             }
+            .tint(primaryGreen)
+Text(pet.isFound ? "Found" : "Not Found")
+            .foregroundStyle(
+                pet.isFound ? .green : .red
+            )
         }
-                        .tint(primaryGreen)
-        Text(pet.isFound ? "Found" : "Not Found")
-                        .foregroundStyle(
-                            pet.isFound ? .green : .red
-                        )
-        Spacer()
+        .padding()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(background.ignoresSafeArea())
+                .navigationTitle("Pet Details")
+        
     }
     
 }
+
