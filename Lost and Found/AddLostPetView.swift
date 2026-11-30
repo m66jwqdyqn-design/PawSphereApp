@@ -9,20 +9,22 @@ import SwiftUI
 import SwiftData
 
 struct AddLostPetView: View {
+
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
 
     @State private var petName: String = ""
-    @State private var petType: String = "cat"
+    @State private var petType: String = "Cat"
     @State private var emirate: String = "Dubai"
     @State private var area: String = ""
     @State private var lastSeenDate: Date = Date()
     @State private var petDescription: String = ""
     @State private var contactInfo: String = ""
     @State private var isFound: Bool = false
+
     @State private var showMissingAlert: Bool = false
     @State private var showSavedAlert: Bool = false
-// Colors
+
     @AppStorage("isDarkMode") private var isDarkMode = false
 
     var background: Color {
@@ -42,142 +44,208 @@ struct AddLostPetView: View {
         ? Color(red: 0.82, green: 0.78, blue: 0.73)
         : .white
     }
+
     var body: some View {
-        VStack {
-            Text("Add Lost Pet")
-                .font(.system(.largeTitle, design: .serif))
-                .bold()
-                .foregroundColor(primaryGreen)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal)
-            
-            Section("Pet Information"){
-                
+
+        ScrollView {
+
+            VStack(alignment: .leading, spacing: 15) {
+
+                Text("Add Lost Pet")
+                    .font(.system(.largeTitle, design: .serif))
+                    .bold()
+                    .foregroundColor(primaryGreen)
+
+                Text("Pet Information")
+                    .font(.headline)
+                    .foregroundColor(primaryGreen)
+
                 TextField("Pet Name", text: $petName)
                     .padding()
-                    .background(Color(.white))
+                    .background(cardColor)
                     .cornerRadius(18)
-                        .overlay(RoundedRectangle(cornerRadius: 18)
-                            .stroke(Color("PrimaryColor"), lineWidth: 1))
-                
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 18)
+                            .stroke(primaryGreen, lineWidth: 1)
+                    )
+
                 Picker("Pet Type", selection: $petType) {
-                    Text("Cat").tag("cat")
-                    Text("Dog").tag("dog")
+
+                    Text("Cat").tag("Cat")
+                    Text("Dog").tag("Dog")
                     Text("Bird").tag("Bird")
                     Text("Other").tag("Other")
-                    
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
                 .background(cardColor)
                 .cornerRadius(18)
-                    .overlay(RoundedRectangle(cornerRadius: 18)
-                        .stroke(Color(primaryGreen), lineWidth: 1))
-            }
-            .listRowBackground(cardColor)
-            
-            Section("Last Seen Information") {
-                Picker("Emirate", selection: $emirate){
-                    Text("Dubai").tag( "Dubai")
-                    Text("Abu Dhabi").tag( "Abu Dhabi")
-                    Text("Ajman").tag( "Ajman")
-                    Text("Sharjah").tag( "Sharjah")
-                    Text("Ras al-Khaimah").tag( "Ras al-Khaimah")
-                    Text("Fujairah").tag( "Fujairah")
+                .overlay(
+                    RoundedRectangle(cornerRadius: 18)
+                        .stroke(primaryGreen, lineWidth: 1)
+                )
+
+                Text("Last Seen Information")
+                    .font(.headline)
+                    .foregroundColor(primaryGreen)
+
+                Picker("Emirate", selection: $emirate) {
+
+                    Text("Dubai").tag("Dubai")
+                    Text("Abu Dhabi").tag("Abu Dhabi")
+                    Text("Ajman").tag("Ajman")
+                    Text("Sharjah").tag("Sharjah")
+                    Text("Ras Al Khaimah").tag("Ras Al Khaimah")
+                    Text("Fujairah").tag("Fujairah")
                     Text("Umm Al Quwain").tag("Umm Al Quwain")
                 }
-                TextField("Area", text: $area)
-                DatePicker("Last Seen Date", selection: $lastSeenDate, in: ...Date(),
-                           displayedComponents: .date
-                )
-                TextField("Pet Description", text: $petDescription, axis: .vertical)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
                 .background(cardColor)
                 .cornerRadius(18)
-                    .overlay(RoundedRectangle(cornerRadius: 18)
-                        .stroke(Color(primaryGreen), lineWidth: 1))
-            }
-            .listRowBackground(cardColor)
-            
-            Section("Pet Status"){
+                .overlay(
+                    RoundedRectangle(cornerRadius: 18)
+                        .stroke(primaryGreen, lineWidth: 1)
+                )
+
+                TextField("Area", text: $area)
+                    .padding()
+                    .background(cardColor)
+                    .cornerRadius(18)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 18)
+                            .stroke(primaryGreen, lineWidth: 1)
+                    )
+
+                DatePicker(
+                    "Last Seen Date",
+                    selection: $lastSeenDate,
+                    in: ...Date(),
+                    displayedComponents: .date
+                )
+                .padding()
+                .background(cardColor)
+                .cornerRadius(18)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 18)
+                        .stroke(primaryGreen, lineWidth: 1)
+                )
+
+                TextField(
+                    "Pet Description",
+                    text: $petDescription,
+                    axis: .vertical
+                )
+                .frame(minHeight: 80, alignment: .topLeading)
+                .padding()
+                .background(cardColor)
+                .cornerRadius(18)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 18)
+                        .stroke(primaryGreen, lineWidth: 1)
+                )
+
+                Text("Contact Information")
+                    .font(.headline)
+                    .foregroundColor(primaryGreen)
+
+                TextField("Contact Number", text: $contactInfo)
+                    .keyboardType(.phonePad)
+                    .padding()
+                    .background(cardColor)
+                    .cornerRadius(18)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 18)
+                            .stroke(primaryGreen, lineWidth: 1)
+                    )
+
+                Text("Pet Status")
+                    .font(.headline)
+                    .foregroundColor(primaryGreen)
+
                 Toggle(
                     isFound ? "Found" : "Not Found",
                     isOn: $isFound
-                    
                 )
                 .tint(primaryGreen)
-            }
-            .listRowBackground(cardColor)
-            
-        }
-        .scrollContentBackground(.hidden)
-        .foregroundStyle(primaryGreen)
-        .tint(primaryGreen)
-        Button("Submit Report"){
-            if petName.isEmpty ||
-                               area.isEmpty ||
-                               petDescription.isEmpty ||
-                               contactInfo.isEmpty {
+                .padding()
+                .background(cardColor)
+                .cornerRadius(18)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 18)
+                        .stroke(primaryGreen, lineWidth: 1)
+                )
 
-                               showMissingAlert = true
+                Button("Submit Report") {
 
-                           } else {
+                    if petName.isEmpty ||
+                        area.isEmpty ||
+                        petDescription.isEmpty ||
+                        contactInfo.isEmpty {
 
-                               let report = LostPet(
-                                   id: UUID(),
-                                   user: nil,
-                                   petName: petName,
-                                   petType: petType,
-                                   emirate: emirate,
-                                   area: area,
-                                   lastSeenDate: lastSeenDate,
-                                   petDescription: petDescription,
-                                   contactInfo: contactInfo,
-                                   reportDate: Date(),
-                                   isFound: isFound
-                               )
+                        showMissingAlert = true
 
-                               modelContext.insert(report)
+                    } else {
 
-                               showSavedAlert = true
-                           }
-        }
-        .bold()
-        .foregroundColor(cardColor)
-        .frame(maxWidth: .infinity)
-        .padding()
-        .background(primaryGreen)
-        .cornerRadius(30)
-        .padding(.horizontal)
-        .padding(.bottom, 12)
-    }
-        .background(background.ignoresSafeArea())
-                .environment(\.colorScheme, .light)
-                .alert("Missing Information",
-                               isPresented: $showMissingAlert) {
+                        let report = LostPet(
+                            id: UUID(),
+                            user: nil,
+                            petName: petName,
+                            petType: petType,
+                            emirate: emirate,
+                            area: area,
+                            lastSeenDate: lastSeenDate,
+                            petDescription: petDescription,
+                            contactInfo: contactInfo,
+                            reportDate: Date(),
+                            isFound: isFound
+                        )
 
-                            Button("OK", role: .cancel) { }
+                        modelContext.insert(report)
 
-                        } message: {
-
-                            Text("Please fill in all fields.")
-                        }
-
-                        .alert("Report Submitted",
-                               isPresented: $showSavedAlert) {
-
-                            Button("OK") {
-                                dismiss()
-                            }
-
-                        } message: {
-
-                            Text("Your report has been submitted successfully.")
-                        }
+                        showSavedAlert = true
                     }
                 }
+                .bold()
+                .foregroundColor(.white)
+                .frame(maxWidth: .infinity)
+                .padding()
+                .background(primaryGreen)
+                .cornerRadius(30)
+                .padding(.top, 10)
+            }
+            .padding(20)
+            .foregroundStyle(primaryGreen)
+            .tint(primaryGreen)
+        }
+        .background(background.ignoresSafeArea())
+        .environment(\.colorScheme, .light)
 
-                #Preview {
-                    AddLostPetView()
-                        .modelContainer(for: LostPet.self, inMemory: true)
-                }
+        .alert("Missing Information",
+               isPresented: $showMissingAlert) {
+
+            Button("OK", role: .cancel) { }
+
+        } message: {
+
+            Text("Please fill in all fields.")
+        }
+
+        .alert("Report Submitted",
+               isPresented: $showSavedAlert) {
+
+            Button("OK") {
+                dismiss()
+            }
+
+        } message: {
+
+            Text("Your report has been submitted successfully.")
+        }
+    }
+}
+
+#Preview {
+    AddLostPetView()
+        .modelContainer(for: LostPet.self, inMemory: true)
 }
