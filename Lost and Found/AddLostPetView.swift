@@ -83,6 +83,7 @@ struct AddLostPetView: View {
                     Text("Sharjah").tag( "Sharjah")
                     Text("Ras al-Khaimah").tag( "Ras al-Khaimah")
                     Text("Fujairah").tag( "Fujairah")
+                    Text("Umm Al Quwain").tag("Umm Al Quwain")
                 }
                 TextField("Area", text: $area)
                 DatePicker("Last Seen Date", selection: $lastSeenDate, in: ...Date(),
@@ -106,8 +107,77 @@ struct AddLostPetView: View {
                 .tint(primaryGreen)
             }
             .listRowBackground(cardColor)
-            DatePicker("Last Seen Date", selection: $lastSeenDate)
-            TextField("Pet Description", text: $petDescription)
+            
         }
+        .scrollContentBackground(.hidden)
+        .foregroundStyle(primaryGreen)
+        .tint(primaryGreen)
+        Button("Submit Report"){
+            if petName.isEmpty ||
+                               area.isEmpty ||
+                               petDescription.isEmpty ||
+                               contactInfo.isEmpty {
+
+                               showMissingAlert = true
+
+                           } else {
+
+                               let report = LostPet(
+                                   id: UUID(),
+                                   user: nil,
+                                   petName: petName,
+                                   petType: petType,
+                                   emirate: emirate,
+                                   area: area,
+                                   lastSeenDate: lastSeenDate,
+                                   petDescription: petDescription,
+                                   contactInfo: contactInfo,
+                                   reportDate: Date(),
+                                   isFound: isFound
+                               )
+
+                               modelContext.insert(report)
+
+                               showSavedAlert = true
+                           }
+        }
+        .bold()
+        .foregroundColor(cardColor)
+        .frame(maxWidth: .infinity)
+        .padding()
+        .background(primaryGreen)
+        .cornerRadius(30)
+        .padding(.horizontal)
+        .padding(.bottom, 12)
     }
+        .background(background.ignoresSafeArea())
+                .environment(\.colorScheme, .light)
+                .alert("Missing Information",
+                               isPresented: $showMissingAlert) {
+
+                            Button("OK", role: .cancel) { }
+
+                        } message: {
+
+                            Text("Please fill in all fields.")
+                        }
+
+                        .alert("Report Submitted",
+                               isPresented: $showSavedAlert) {
+
+                            Button("OK") {
+                                dismiss()
+                            }
+
+                        } message: {
+
+                            Text("Your report has been submitted successfully.")
+                        }
+                    }
+                }
+
+                #Preview {
+                    AddLostPetView()
+                        .modelContainer(for: LostPet.self, inMemory: true)
+                }
 }
