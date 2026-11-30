@@ -150,7 +150,7 @@ struct AddLostPetView: View {
                     text: $petDescription,
                     axis: .vertical
                 )
-                .frame(minHeight: 80, alignment: .topLeading)
+                .frame(height: 80)
                 .padding()
                 .background(cardColor)
                 .cornerRadius(18)
