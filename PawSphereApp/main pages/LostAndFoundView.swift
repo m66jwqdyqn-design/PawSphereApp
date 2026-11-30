@@ -53,9 +53,30 @@ struct LostAndFoundView: View {
                     ForEach(lostPets) { pet in
                         NavigationLink(destination: LostPetDetailView(pet: pet)) {
                             HStack {
-                                Image(systemName: "pawprint.fill")
-                                    .font(.title2)
-                                    .foregroundStyle(primaryGreen)
+                                if pet.petType == "Cat" {
+
+                                    Image(systemName: "cat.fill")
+                                        .font(.title2)
+                                        .foregroundStyle(primaryGreen)
+
+                                } else if pet.petType == "Dog" {
+
+                                    Image(systemName: "dog.fill")
+                                        .font(.title2)
+                                        .foregroundStyle(primaryGreen)
+
+                                } else if pet.petType == "Bird" {
+
+                                    Image(systemName: "bird.fill")
+                                        .font(.title2)
+                                        .foregroundStyle(primaryGreen)
+
+                                } else {
+
+                                    Image(systemName: "pawprint.fill")
+                                        .font(.title2)
+                                        .foregroundStyle(primaryGreen)
+                                }
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(pet.petType)
                                         .font(.caption)
