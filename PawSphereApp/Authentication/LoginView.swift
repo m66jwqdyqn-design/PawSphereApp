@@ -10,12 +10,12 @@ import SwiftUI
 import SwiftData
 
 struct LoginView: View {
-@Query private var users: [User]
-    
+    @Query private var users: [User]
     @State private var email: String = ""
     @State private var password: String = ""
     @State var message: String = ""
     @State private var isLoggedIn = false
+    @AppStorage("loggedInEmail") private var loggedInEmail = ""
     
     var body: some View {
 
@@ -73,6 +73,7 @@ struct LoginView: View {
                     && $0.password == password
                 }) {
 
+                    loggedInEmail = email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
                     message = ""
                     isLoggedIn = true
 

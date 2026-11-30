@@ -10,6 +10,7 @@ import SwiftData
 
 struct HomeView: View {
     @AppStorage("isDarkMode")private var isDarkMode = false
+    @AppStorage("loggedInEmail") private var loggedInEmail = ""
     @Query private var users: [User]
     @Query private var pets: [Pet]
     @Query(sort: \Booking.bookingDate) private var bookings: [Booking]
@@ -61,10 +62,15 @@ struct HomeView: View {
                                 .foregroundStyle(primaryGreen)
                         }
                         VStack(alignment: .leading,spacing: 5) {
-                            Text("Hello, \(users.first?.username ?? "")")
-                                .foregroundColor(primaryGreen)
-                                .font(.system(.largeTitle, design: .serif))
-                                .bold()
+                            if let user = users.first(where: {
+                                $0.email.lowercased() == loggedInEmail
+                            }) {
+
+                                Text("Hello, \(user.username)")
+                                    .foregroundColor(primaryGreen)
+                                    .font(.system(.largeTitle, design: .serif))
+                                    .bold()
+                            }
                             Text("A little care for every paw ")
                                 .font(.system(size: 15))
                                 .foregroundColor(.gray)
