@@ -5,3 +5,30 @@
 //  Created by Maryam Ahmad on 01/12/2026.
 //
 
+import SwiftUI
+
+struct SettingsView: View {
+
+    var body: some View {
+
+        Form {
+
+            Section("Appearance") {
+
+            }
+
+            Section("Notifications") {
+
+            }
+
+            Section("General") {
+
+            }
+        }
+        .navigationTitle("Settings")
+    }
+}
+
+#Preview {
+    SettingsView()
+}
