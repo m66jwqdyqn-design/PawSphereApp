@@ -15,7 +15,7 @@ struct AddPetView: View {
     @AppStorage("isDarkMode") private var isDarkMode = false
     @AppStorage("loggedInEmail") private var loggedInEmail = ""
     
-    @Query private var users:[User]
+    @Query private var pets :[Pet]
     @State private var petName = ""
     @State private var petType = "Cat"
     @State private var gender = "Female"
@@ -52,6 +52,12 @@ struct AddPetView: View {
         isDarkMode
         ? Color(red: 0.82, green: 0.78, blue: 0.73)
         : .white
+    }
+    
+    var myPets: [Pet] {
+        pets.filter{
+            $0.user.email.lowercased() == loggedInEmail
+        }
     }
     var body: some View {
 
