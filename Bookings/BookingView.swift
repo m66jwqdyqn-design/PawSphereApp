@@ -55,9 +55,25 @@ struct BookingView: View {
             }
 
             Section("Notes") {
-
+                TextField("Notes", text: $notes)
+            }
+            Button("Save Booking"){
+                saveBooking()
             }
         }
         .navigationTitle("Book Service")
+        .tint(Color("PrimaryColor"))
+                .scrollContentBackground(.hidden)
+                .background(Color("backgroundColor"))
+                .alert("Booking Saved", isPresented: $success) {
+
+                    Button("Done") {
+                        dismiss()
+                    }
+                }
+                .alert("Please select a pet or check storage", isPresented: $showError){
+                    Button("Ok"){}
+                }
     }
+    
 }
