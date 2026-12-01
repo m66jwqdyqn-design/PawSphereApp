@@ -43,33 +43,53 @@ struct ServicesView: View {
                 if services.isEmpty {
 
                     let service1 = Service(
+                        id: UUID(),
                         serviceName: "Full Grooming",
+                        serviceCategory: "Grooming",
                         serviceDescription: "Bath, haircut and brushing",
-                        servicePrice: 120
+                        servicePrice: 120,
+                        serviceDuration: 60,
+                        serviceIncludes: "Bath, haircut and brushing"
                     )
 
                     let service2 = Service(
+                        id: UUID(),
                         serviceName: "Bath & Dry",
+                        serviceCategory: "Grooming",
                         serviceDescription: "Pet shampoo and blow dry",
-                        servicePrice: 70
+                        servicePrice: 70,
+                        serviceDuration: 30,
+                        serviceIncludes: "Shampoo and drying"
                     )
 
                     let service3 = Service(
+                        id: UUID(),
                         serviceName: "Nail Trimming",
+                        serviceCategory: "Pet Care",
                         serviceDescription: "Safe nail trimming",
-                        servicePrice: 35
+                        servicePrice: 35,
+                        serviceDuration: 15,
+                        serviceIncludes: "Nail cutting and filing"
                     )
 
                     let service4 = Service(
+                        id: UUID(),
                         serviceName: "Ear Cleaning",
+                        serviceCategory: "Pet Care",
                         serviceDescription: "Gentle ear cleaning",
-                        servicePrice: 40
+                        servicePrice: 40,
+                        serviceDuration: 15,
+                        serviceIncludes: "External ear cleaning"
                     )
 
                     let service5 = Service(
+                        id: UUID(),
                         serviceName: "Teeth Cleaning",
+                        serviceCategory: "Pet Care",
                         serviceDescription: "Dental care and cleaning",
-                        servicePrice: 50
+                        servicePrice: 50,
+                        serviceDuration: 20,
+                        serviceIncludes: "Teeth brushing"
                     )
 
                     modelContext.insert(service1)
