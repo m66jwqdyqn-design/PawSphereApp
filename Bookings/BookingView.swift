@@ -5,3 +5,53 @@
 //  Created by Maryam Ahmad on 01/12/2026.
 //
 
+import SwiftUI
+import SwiftData
+
+struct BookingView: View {
+    @Environment(\.modelContext) private var modelContext
+        @Environment(\.dismiss) private var dismiss
+
+        @AppStorage("loggedInEmail") private var loggedInEmail = ""
+
+        @Query private var pets: [Pet]
+
+        @State private var selectedPet: Pet?
+        @State private var date = Date()
+        @State private var notes = ""
+        @State private var showError = false
+        @State private var success = false
+
+    let service: Service
+    var body: some View {
+
+        Form {
+
+            Section("Service") {
+                HStack{
+                    Text(service.serviceName)
+                    Spacer()
+                    Text("AED \(service.servicePrice, specifier: "%.2f")")
+                    .foregroundColor(.secondary)
+                }
+            }
+
+            Section("Pet") {
+
+            }
+
+            Section("Date and Time") {
+
+            }
+
+            Section("Notes") {
+
+            }
+        }
+        .navigationTitle("Book Service")
+    }
+}
+
+#Preview {
+    BookingView()
+}
