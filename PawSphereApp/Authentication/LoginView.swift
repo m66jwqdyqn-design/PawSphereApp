@@ -62,34 +62,10 @@ struct LoginView: View {
                 .frame(height: 10)
             
             Button {
-
-                if email.isEmpty || password.isEmpty {
-
-                    message = "Please enter your email and password"
-
-                } else if users.contains(where: {
-                    $0.email.lowercased() ==
-                    email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-                    && $0.password == password
-                }) {
-
-                    loggedInEmail = email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-                    message = ""
-                    isLoggedIn = true
-
-                } else {
-
-                    message = "Incorrect email or password"
-                }
-
-            } label: {
+                login()
+                } label: {
 
                 Text("Login")
-                    .foregroundColor(Color("backgroundColor"))
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 45)
-                    .background(Color("PrimaryColor"))
-                    .clipShape(Capsule())
             }
             Text(message)
                 .foregroundColor(.red)
@@ -118,16 +94,15 @@ struct LoginView: View {
         }
     }
     func login() {
-        let cleanedEmail = email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        if cleanedEmail.isEmpty || password.isEmpty {
-            message = "Please enter your email and password"
-        }else if users.contains(where: {
-            $0.email.lowercased() == cleanedEmail
-            && $0.password == password
-        }){
-            message = ""
+        if email.isEmpty || password.isEmpty {
+            message = "Please fill in all fields"
+        } else if users.contains(where: {
+            $0.email == email.lowercased() && $0.password == password
+        }) {
+            loggedInEmail = email.lowercased()
             isLoggedIn = true
-        }else{
+            message = ""
+        } else {
             message = "Incorrect email or password"
         }
     }

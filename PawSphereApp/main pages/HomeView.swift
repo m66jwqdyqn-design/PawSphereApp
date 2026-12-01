@@ -110,7 +110,7 @@ struct HomeView: View {
                                                     .font(.system(.headline, design: .serif))
                                                     .bold()
                                                     .foregroundColor(primaryGreen)
-                                                Text("\(pet.petType) · \(pet.petAge) years")
+                                                Text(pet.petAge)
                                                     .font(.system(size: 14))
                                                     .foregroundColor(.gray)
                                                 

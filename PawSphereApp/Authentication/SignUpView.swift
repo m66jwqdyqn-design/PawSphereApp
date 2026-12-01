@@ -10,6 +10,7 @@ import SwiftUI
 import SwiftData
 
 struct SignUpView: View {
+    @AppStorage("loggedInEmail") private var loggedInEmail = ""
     @Environment(\.modelContext) private var context
     @Query private var users: [User]
     
@@ -132,35 +133,47 @@ struct SignUpView: View {
         }
     }
     func register() {
-        let cleanEmail = email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        let cleanUsername = username.trimmingCharacters(in: .whitespacesAndNewlines)
-        
-        if cleanEmail.isEmpty || cleanUsername.isEmpty || password.isEmpty
-            || passwordConfirmation.isEmpty {
+
+        if email.isEmpty || username.isEmpty || password.isEmpty || passwordConfirmation.isEmpty {
+
             message = "Please fill in all fields"
-            
-        }else if !cleanEmail.contains("@") || !cleanEmail.contains(".") {
+
+        } else if !email.contains("@") || !email.contains(".") {
+
             message = "Please enter a valid email"
-        }else if users.contains(where: {$0.username == cleanUsername}) {
-            message = "That username is already taken"
-        }
-        else{
+
+        } else if password != passwordConfirmation {
+
+            message = "Passwords do not match"
+
+        } else if users.contains(where: {
+            $0.email.lowercased() == email.lowercased()
+        }) {
+
+            message = "Email is already registered"
+
+        } else if users.contains(where: {
+            $0.username == username
+        }) {
+
+            message = "Username is already taken"
+
+        } else {
+
             let newUser = User(
-                email: cleanEmail,
-                username: cleanUsername,
+                email: email.lowercased(),
+                username: username,
                 password: password
             )
+
             context.insert(newUser)
-            do {
-                try context.save()
-                message = "User created successfully"
-                isRegistered = true
-            } catch {
-                message = "Failed to create user: \(error.localizedDescription)"
-            }
-            }
+
+            loggedInEmail = email.lowercased()
+
+            isRegistered = true
         }
     }
+}
 
 #Preview {
     NavigationStack{

@@ -90,7 +90,7 @@ struct MyPetsView: View {
                                 Text(pet.petBreed)
                                     .foregroundColor(.gray)
 
-                                Text("\(pet.petAge) years old")
+                                Text(pet.petAge)
                                     .font(.caption)
                                     .foregroundColor(.secondary)
                             }

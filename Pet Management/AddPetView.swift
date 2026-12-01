@@ -20,7 +20,7 @@ struct AddPetView: View {
     @State private var petType = "Cat"
     @State private var gender = "Female"
     @State private var petBreed = ""
-    @State private var petAge = 0
+    @State private var petAge = "1-3 months"
     @State private var petWeight = 0.0
     @State private var petDescription: String = ""
     @State private var message: String = ""
@@ -72,8 +72,15 @@ struct AddPetView: View {
             .listRowBackground(cardColor)
 
             Section("Age and Weight") {
-                TextField("Age", value: $petAge, format: .number)
-                    .keyboardType(.numberPad)
+                Picker("Age", selection: $petAge){
+                    Text("1-3 months").tag("1-3 months")
+                    Text("4-6 months").tag("4-6 months")
+                    Text("7-12 months").tag("7-12 months")
+                    Text("1-2 years").tag("1-2 years")
+                    Text("3-5 years").tag("3-5 years")
+                    Text("6-9 years").tag("6-9 years")
+                    Text("10+ years").tag("10+ years")
+                }
                 TextField("Weight (kg)", value: $petWeight, format: .number)
                     .keyboardType(.decimalPad)
             }
@@ -103,7 +110,7 @@ struct AddPetView: View {
         .background(background)
     }
     func savePet() {
-        if petName.isEmpty || petBreed.isEmpty || petAge < 0 || petWeight <= 0 {
+        if petName.isEmpty || petBreed.isEmpty || petAge.isEmpty || petWeight <= 0 {
             message = "Please fill in all the fields"
             
         }

@@ -32,10 +32,10 @@ class Pet{
     var petType: String
     var gender: String
     var petBreed: String
-    var petAge: Int
+    var petAge: String
     var petWeight: Double
     var petDescription: String
-    init(id: UUID, user: User, petName: String, petType: String, gender: String, petBreed: String, petAge: Int, petWeight: Double, petDescription: String) {
+    init(id: UUID, user: User, petName: String, petType: String, gender: String, petBreed: String, petAge: String, petWeight: Double, petDescription: String) {
         self.id = UUID()
         self.user = user
         self.petName = petName

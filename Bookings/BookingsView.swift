@@ -29,11 +29,7 @@ struct BookingsView: View {
         : Color(red: 0.87, green: 0.88, blue: 0.82)
     }
 
-    var peach: Color {
-        isDarkMode
-        ? Color(red: 0.74, green: 0.58, blue: 0.48)
-        : Color(red: 0.92, green: 0.81, blue: 0.73)
-    }
+    
 
     var cardColor: Color {
         isDarkMode
@@ -45,18 +41,8 @@ struct BookingsView: View {
             ZStack {
                 Color("backgroundColor")
                     .ignoresSafeArea()
-                ScrollView {
-                    
                 
-                VStack {
-                    
-                    List {
-                        ForEach(abooking) { Booking in
-                            
-                        }
-                    }
-                }
-            } }
+                 }
             .navigationTitle("Bookings")
         }
     }
