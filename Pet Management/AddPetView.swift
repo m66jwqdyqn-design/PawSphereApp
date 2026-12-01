@@ -47,7 +47,26 @@ struct AddPetView: View {
         ? Color(red: 0.82, green: 0.78, blue: 0.73)
         : .white
     }
-    
+    var breeds: [String] {
+        if petType == "Cat" {
+            return [
+                "Persian",
+                            "British Shorthair",
+                            "Scottish Fold",
+                            "Siamese",
+                            "Maine Coon",
+                            "Ragdoll",
+                            "Bengal",
+                            "Sphynx",
+                            "Russian Blue",
+                            "Other"
+            ]
+        }else if petType == "Dog" {
+            return[
+                ""
+            ]
+        }
+    }
 
     var body: some View {
 
