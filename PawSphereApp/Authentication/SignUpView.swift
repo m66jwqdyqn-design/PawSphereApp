@@ -11,6 +11,7 @@ import SwiftData
 
 struct SignUpView: View {
     @AppStorage("loggedInEmail") private var loggedInEmail = ""
+    @AppStorage("isLoggedIn")private var isLoggedIn = false
     @Environment(\.modelContext) private var context
     @Query private var users: [User]
     
@@ -127,10 +128,7 @@ struct SignUpView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color("backgroundColor"))
     
-        .navigationDestination(isPresented: $isRegistered) {
-            MainTabView()
-                .navigationBarBackButtonHidden(true)
-        }
+        
     }
     func register() {
 
@@ -171,6 +169,7 @@ struct SignUpView: View {
             loggedInEmail = email.lowercased()
 
             isRegistered = true
+            isLoggedIn = true
         }
     }
 }

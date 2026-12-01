@@ -14,7 +14,7 @@ struct LoginView: View {
     @State private var email: String = ""
     @State private var password: String = ""
     @State var message: String = ""
-    @State private var isLoggedIn = false
+    @AppStorage("isLoggedIn") private var isLoggedIn = false
     @AppStorage("loggedInEmail") private var loggedInEmail = ""
     
     var body: some View {
@@ -94,10 +94,7 @@ struct LoginView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(
             Color("backgroundColor"))
-        .navigationDestination(isPresented: $isLoggedIn){
-            MainTabView()
-                .navigationBarBackButtonHidden(true)
-        }
+        
     }
     func login() {
         if email.isEmpty || password.isEmpty {

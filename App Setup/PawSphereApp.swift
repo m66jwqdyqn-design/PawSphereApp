@@ -9,9 +9,15 @@ import SwiftUI
 import SwiftData
 @main
 struct PawSphereApp: App {
+    @AppStorage("isLoggedIn") private var isLoggedIn = false
     var body: some Scene {
         WindowGroup {
-            OnboardingView()
+            if isLoggedIn {
+                MainTabView()
+            }else {
+                OnboardingView()
+            }
+            
         }
         .modelContainer(for: [
             User.self,

@@ -135,8 +135,8 @@ struct HomeView: View {
                             .foregroundStyle(primaryGreen)
                         
                         
-                        VStack(spacing: 10){
-                            HStack(spacing: 10){
+                        HStack(spacing: 10){
+                            VStack(spacing: 10){
                                 NavigationLink(destination: MyPetsView()){
                                     VStack(alignment: .leading, spacing: 12){
                                         Image(systemName: "pawprint")
@@ -181,20 +181,7 @@ struct HomeView: View {
                                     .cornerRadius(15)
                                 }
                                 
-                                NavigationLink(destination:ProductsView()){
-                                    VStack(alignment:.leading, spacing: 15 ){
-                                        Image(systemName: "cart")
-                                            .font(.system(size: 24))
-                                        Text("Products")
-                                            .bold()
-                                    }
-                                    .foregroundColor(primaryGreen)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .padding()
-                                    .background(lightGreen)
-                                    .cornerRadius(15)
-                                    
-                                }
+                                
                             }
                         }
                         

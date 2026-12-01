@@ -10,9 +10,7 @@ import SwiftData
 
 struct ProfileView: View {
     @AppStorage("loggedInEmail") private var loggedInEmail = ""
-
     @AppStorage("isLoggedIn") private var isLoggedIn = false
-    
     @AppStorage("isDarkMode") private var isDarkMode = false
 
     @Query private var users: [User]
@@ -65,7 +63,7 @@ struct ProfileView: View {
              .foregroundColor(.red)
          }
          Section{
-             Text("PawSphere helps pet owners manage their pets, book care services, and keep track of their pets' health and well-being.")
+             Text("PawSphere helps pet owners manage their pets, book care services, and keep track of their pets' health and well-being")
                  .font(.caption)
                  .foregroundColor(.secondary)
          }

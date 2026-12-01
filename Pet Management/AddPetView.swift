@@ -115,7 +115,13 @@ struct AddPetView: View {
                     Text("Female").tag("Female")
                     Text("Male").tag("Male")
                 }
-            
+                Picker("Breed", selection: $petBreed){
+                    Text("Select Breed").tag("")
+                    
+                    ForEach(breeds, id: \.self){breed in
+                        Text(breed).tag(breed)
+                    }
+                }
             }
             .listRowBackground(cardColor)
 
