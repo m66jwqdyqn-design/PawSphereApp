@@ -37,7 +37,17 @@ struct BookingView: View {
             }
 
             Section("Pet") {
+                Picker("Select a pet", selection: $selectedPet) {
+                    Text("Select Pet")
+                        .tag(nil as Pet?)
+                    ForEach(pets.filter {
+                                            $0.user.email.lowercased() == loggedInEmail
+                                        }) { pet in
 
+                                            Text(pet.petName)
+                                                .tag(pet as Pet?)
+                                        }
+                }
             }
 
             Section("Date and Time") {
