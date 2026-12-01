@@ -66,6 +66,12 @@ struct LoginView: View {
                 } label: {
 
                 Text("Login")
+                        .foregroundStyle(Color("backgroundColor"))
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 45)
+                        .background(Color("PrimaryColor"))
+                        .clipShape(Capsule())
+                    
             }
             Text(message)
                 .foregroundColor(.red)

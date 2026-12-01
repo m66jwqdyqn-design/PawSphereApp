@@ -68,11 +68,9 @@ struct BookingView: View {
                     Text("Select Pet")
                         .tag(nil as Pet?)
                     ForEach(pets.filter {
-                                            $0.user.email.lowercased() == loggedInEmail
-                                        }) { pet in
-
-                                            Text(pet.petName)
-                                                .tag(pet as Pet?)
+                $0.user.email.lowercased() == loggedInEmail
+                }) { pet in
+                    Text(pet.petName).tag(pet as Pet?)
                                         }
                 }
             }

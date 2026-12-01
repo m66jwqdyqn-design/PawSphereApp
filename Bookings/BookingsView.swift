@@ -12,6 +12,8 @@ struct BookingsView: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var abooking: [Booking]
     @AppStorage("isDarkMode") private var isDarkMode = false
+    @AppStorage("loggedInEmail") private var loggedInEmail = ""
+
     var background: Color {
         isDarkMode
         ? Color(red: 0.78, green: 0.74, blue: 0.66)
@@ -28,22 +30,59 @@ struct BookingsView: View {
         ? Color(red: 0.64, green: 0.68, blue: 0.59)
         : Color(red: 0.87, green: 0.88, blue: 0.82)
     }
-
-    
-
     var cardColor: Color {
         isDarkMode
         ? Color(red: 0.82, green: 0.78, blue: 0.73)
         : .white
     }
+    var mybookings: [Booking] {
+        abooking.filter{
+            $0.pet.user.email.lowercased() == loggedInEmail
+        }    }
     var body: some View {
-        NavigationStack {
-            ZStack {
-                Color("backgroundColor")
-                    .ignoresSafeArea()
-                
-                 }
+        NavigationStack{
+            List{
+                if mybookings.isEmpty {
+                    Text("You have no bookings found")
+                        .foregroundColor(.secondary)
+                        .listRowBackground(cardColor)
+                }else {
+                    ForEach(mybookings) { booking in
+                        NavigationLink(destination: EditBookingView(booking: booking)){
+                            HStack(spacing: 15){
+                                Image(systemName: "calendar")
+                                    .font(.system(size: 30))
+                                    .foregroundColor(primaryGreen)
+                                VStack(alignment: .leading, spacing: 8){
+                                    Text(booking.service.serviceName)
+                                        .font(.headline)
+                                        .foregroundColor(primaryGreen)
+                                    
+                                    Text(booking.pet.petName)
+                                        .foregroundColor(primaryGreen)
+                                    
+                                    Text(booking.bookingDate, style: .date)
+                                    Text(booking.bookingDate, style: .time)
+                                        .font(.caption)
+                                    Text(booking.bookingStatus)
+                                        .foregroundColor(.orange)
+                                }
+                            }
+                            .padding(.vertical, 10)
+                        }
+                        .listRowBackground(cardColor)
+                    }
+                }
+            }
             .navigationTitle("Bookings")
+            .scrollContentBackground(.hidden)
+            .background(background)
+            .toolbar{
+                NavigationLink(destination: ServicesView()){
+                    Image(systemName: "plus")
+                        .foregroundColor(primaryGreen)
+                }
+            }
         }
     }
 }

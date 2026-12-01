@@ -214,9 +214,7 @@ struct HomeView: View {
                                     .foregroundColor(primaryGreen)
                             }
                         }
-                        if let booking = bookings.first(where: {
-                            $0.bookingDate >= Date()
-                        }){
+                        if let booking = bookings.first{
                             NavigationLink(destination: EditBookingView(booking: booking)) {
                                 HStack(spacing: 15){
                                     Image(systemName: "calendar")
