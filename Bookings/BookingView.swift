@@ -11,7 +11,7 @@ import SwiftData
 struct BookingView: View {
     @Environment(\.modelContext) private var modelContext
         @Environment(\.dismiss) private var dismiss
-
+        @AppStorage("isDarkMode") private var isDarkMode = false
         @AppStorage("loggedInEmail") private var loggedInEmail = ""
 
         @Query private var pets: [Pet]
@@ -21,7 +21,34 @@ struct BookingView: View {
         @State private var notes = ""
         @State private var showError = false
         @State private var success = false
+    var background: Color {
+        isDarkMode
+        ? Color(red: 0.78, green: 0.74, blue: 0.66)
+        : Color("backgroundColor")
+    }
 
+    var primaryGreen: Color {
+        isDarkMode
+        ? Color(red: 0.07, green: 0.22, blue: 0.18)
+        : Color("PrimaryColor")
+    }
+    var lightGreen: Color {
+        isDarkMode
+        ? Color(red: 0.64, green: 0.68, blue: 0.59)
+        : Color(red: 0.87, green: 0.88, blue: 0.82)
+    }
+
+    var peach: Color {
+        isDarkMode
+        ? Color(red: 0.74, green: 0.58, blue: 0.48)
+        : Color(red: 0.92, green: 0.81, blue: 0.73)
+    }
+
+    var cardColor: Color {
+        isDarkMode
+        ? Color(red: 0.82, green: 0.78, blue: 0.73)
+        : .white
+    }
     let service: Service
     var body: some View {
 
