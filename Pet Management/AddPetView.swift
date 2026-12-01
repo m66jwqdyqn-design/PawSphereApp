@@ -42,12 +42,6 @@ struct AddPetView: View {
         : Color(red: 0.87, green: 0.88, blue: 0.82)
     }
 
-    var peach: Color {
-        isDarkMode
-        ? Color(red: 0.74, green: 0.58, blue: 0.48)
-        : Color(red: 0.92, green: 0.81, blue: 0.73)
-    }
-
     var cardColor: Color {
         isDarkMode
         ? Color(red: 0.82, green: 0.78, blue: 0.73)
@@ -83,6 +77,8 @@ struct AddPetView: View {
 
             Section("Age and Weight") {
                 TextField("Age", value: $petAge, format: .number)
+                    .keyboardType(.numberPad)
+                TextField("Weight (kg)", value: $petWeight, format: .number)
                     .keyboardType(.numberPad)
             }
 
