@@ -8,6 +8,10 @@
 import SwiftUI
 
 struct SettingsView: View {
+    @AppStorage("isDarkMode") private var isDarkMode = false
+
+    @AppStorage("notificationsEnabled") private var notificationsEnabled = false
+
 
     var body: some View {
 
