@@ -18,18 +18,18 @@ struct SettingsView: View {
         Form {
 
             Section("Appearance") {
+                Toggle("Enable Dark Mode", isOn: $isDarkMode)
 
             }
 
             Section("Notifications") {
-
+                Toggle("Enable Notifications", isOn: $notificationsEnabled)
             }
 
-            Section("General") {
-
-            }
         }
+        
         .navigationTitle("Settings")
+        .tint(Color("PrimaryColor"))
     }
 }
 
