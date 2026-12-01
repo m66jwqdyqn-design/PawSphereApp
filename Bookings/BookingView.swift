@@ -51,7 +51,7 @@ struct BookingView: View {
             }
 
             Section("Date and Time") {
-
+                DatePicker("Appointment", selection: $date, in: Date()..., displayedComponents: [.date, .hourAndMinute])
             }
 
             Section("Notes") {
@@ -60,8 +60,4 @@ struct BookingView: View {
         }
         .navigationTitle("Book Service")
     }
-}
-
-#Preview {
-    BookingView()
 }
