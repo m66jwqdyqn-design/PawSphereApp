@@ -27,11 +27,11 @@ struct ServicesView: View {
                 }
             }
         }
-    }
+        
         .navigationTitle("Store Services")
         .scrollContentBackground(.hidden)
         .background(Color("backgroundColor"))
-    
+    }
 
 }
 
