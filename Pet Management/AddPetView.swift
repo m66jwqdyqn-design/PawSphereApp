@@ -15,7 +15,7 @@ struct AddPetView: View {
     @AppStorage("isDarkMode") private var isDarkMode = false
     @AppStorage("loggedInEmail") private var loggedInEmail = ""
     
-    @Query private var pets :[Pet]
+    @Query private var users :[User]
     @State private var petName = ""
     @State private var petType = "Cat"
     @State private var gender = "Female"
@@ -48,11 +48,7 @@ struct AddPetView: View {
         : .white
     }
     
-    var myPets: [Pet] {
-        pets.filter{
-            $0.user.email.lowercased() == loggedInEmail
-        }
-    }
+
     var body: some View {
 
         Form {
@@ -79,18 +75,57 @@ struct AddPetView: View {
                 TextField("Age", value: $petAge, format: .number)
                     .keyboardType(.numberPad)
                 TextField("Weight (kg)", value: $petWeight, format: .number)
-                    .keyboardType(.numberPad)
+                    .keyboardType(.decimalPad)
             }
+            .listRowBackground(cardColor)
 
             Section("Description") {
-
+                TextField("Description", text: $petDescription, axis: .vertical)
+                
             }
+            .listRowBackground(cardColor)
 
             Button("Save Pet") {
-
+                savePet()
+            }
+            .foregroundColor(primaryGreen)
+            .listRowBackground(cardColor)
+            
+            if !message.isEmpty {
+                Text(message)
+                    .foregroundColor(.red)
+                    .listRowBackground(cardColor)
             }
         }
         .navigationTitle("Add Pet")
+        .tint(primaryGreen)
+        .scrollContentBackground(.hidden)
+        .background(background)
+    }
+    func savePet() {
+        if petName.isEmpty || petBreed.isEmpty || petAge < 0 || petWeight <= 0 {
+            message = "Please fill in all the fields"
+            
+        }
+        else if let user = users.first(where:{
+            $0.email.lowercased() == loggedInEmail
+        }){
+            let newPet = Pet(
+                id: UUID(),
+                user: user,
+                petName: petName,
+                petType: petType,
+                gender: gender,
+                petBreed: petBreed,
+                petAge: petAge,
+                petWeight: petWeight,
+                petDescription: petDescription
+            )
+            modelContext.insert(newPet)
+            dismiss()
+        }else {
+            message = "User not found"
+        }
     }
 }
 
