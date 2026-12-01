@@ -75,5 +75,35 @@ struct BookingView: View {
                     Button("Ok"){}
                 }
     }
-    
+    func saveBooking() {
+
+            if let pet = selectedPet {
+
+                let newBooking = Booking(
+                    id: UUID(),
+                    pet: pet,
+                    service: service,
+                    bookingDate: date,
+                    bookingStatus: "Pending",
+                    bookingNotes: notes
+                )
+
+                modelContext.insert(newBooking)
+
+                do {
+
+                    try modelContext.save()
+                    success = true
+
+                } catch {
+
+                    modelContext.rollback()
+                    showError = true
+                }
+
+            } else {
+
+                showError = true
+            }
+        }
 }
