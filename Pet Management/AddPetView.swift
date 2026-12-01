@@ -87,6 +87,13 @@ struct AddPetView: View {
                 "Conure",
                 "Other"
             ]
+        }else{
+            return[
+                "Rabbit",
+                "Hamster",
+                "Turtle",
+                "Other"
+            ]
         }
     }
 
@@ -108,7 +115,7 @@ struct AddPetView: View {
                     Text("Female").tag("Female")
                     Text("Male").tag("Male")
                 }
-                TextField("Breed", text: $petBreed)
+            
             }
             .listRowBackground(cardColor)
 
