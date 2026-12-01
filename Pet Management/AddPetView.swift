@@ -74,6 +74,19 @@ struct AddPetView: View {
                 "French Bulldog",
                 "Other"
             ]
+        }else if petType == "Bird" {
+            return [
+                "Budgerigar",
+                "Cockatiel",
+                "Lovebird",
+                "African Grey",
+                "Canary",
+                "Macaw",
+                "Cockatoo",
+                "Finch",
+                "Conure",
+                "Other"
+            ]
         }
     }
 
