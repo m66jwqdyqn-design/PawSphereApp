@@ -13,11 +13,11 @@ struct MyPetsView: View {
     @Environment(\.modelContext) private var modelContext
 
     @AppStorage("isDarkMode") private var isDarkMode = false
-
     @AppStorage("loggedInEmail") private var loggedInEmail = ""
 
     @Query private var pets: [Pet]
 
+    @State private var selctedType = "All"
     var background: Color {
         isDarkMode
         ? Color(red: 0.78, green: 0.74, blue: 0.66)
@@ -38,17 +38,27 @@ struct MyPetsView: View {
 
     var myPets: [Pet] {
         pets.filter {
-            $0.user.email.lowercased() == loggedInEmail
+            $0.user.email.lowercased() == loggedInEmail &&
+            (selctedType == "All" || $0.petType == selctedType)
         }
     }
 
     var body: some View {
 
         List {
-
+            Picker("Pet Type", selection: $selctedType) {
+                Text("All").tag("All")
+                Text("Cat").tag("Cat")
+                Text("Dog").tag("Dog")
+                Text("Bird").tag("Bird")
+                Text("Other").tag("Other")
+            }
+            .pickerStyle(.segmented)
+            .listRowBackground(background)
+            
             if myPets.isEmpty {
 
-                Text("You have no pets yet. Add a pet to get started!")
+                Text("No pets found in this category")
                     .foregroundColor(.secondary)
                     .listRowBackground(cardColor)
 
@@ -60,7 +70,11 @@ struct MyPetsView: View {
 
                         HStack(spacing: 15) {
 
-                            Image(systemName: "pawprint.fill")
+                            Image(systemName:
+                                    pet.petType == "Cat" ? "cat.fill":
+                                    pet.petType == "Dog" ? "dog.fill":
+                                    pet.petType == "Bird" ? "bird.fill": "pawprint.fill"
+                            )
                                 .font(.system(size: 30))
                                 .foregroundColor(primaryGreen)
 
