@@ -51,19 +51,28 @@ struct AddPetView: View {
         if petType == "Cat" {
             return [
                 "Persian",
-                            "British Shorthair",
-                            "Scottish Fold",
-                            "Siamese",
-                            "Maine Coon",
-                            "Ragdoll",
-                            "Bengal",
-                            "Sphynx",
-                            "Russian Blue",
-                            "Other"
+                "British Shorthair",
+                "Scottish Fold",
+                "Siamese",
+                "Maine Coon",
+                "Ragdoll",
+                "Bengal",
+                "Sphynx",
+                "Russian Blue",
+                "Other"
             ]
         }else if petType == "Dog" {
             return[
-                ""
+                "Golden Retriever",
+                "Labrador",
+                "German Shepherd",
+                "Pomeranian",
+                "Husky",
+                "Poodle",
+                "Shih Tzu",
+                "Chihuahua",
+                "French Bulldog",
+                "Other"
             ]
         }
     }
