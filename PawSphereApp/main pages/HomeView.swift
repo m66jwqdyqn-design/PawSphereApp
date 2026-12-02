@@ -150,22 +150,6 @@ struct HomeView: View {
                                     .background(lightGreen)
                                     .cornerRadius(15)
                                 }
-                                
-                                NavigationLink(destination: PetCareView()){
-                                    VStack(alignment: .leading, spacing: 12){
-                                        Image(systemName: "heart")
-                                            .font(.system(size: 24))
-                                        Text("Pet Care")
-                                            .bold()
-                                    }
-                                    .foregroundColor(primaryGreen)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .padding()
-                                    .background(peach)
-                                    .cornerRadius(15)
-                                }
-                            }
-                            HStack(spacing: 10){
                                 NavigationLink(destination: ServicesView()){
                                     
                                     VStack(alignment:.leading, spacing: 15 ){
@@ -180,9 +164,23 @@ struct HomeView: View {
                                     .background(peach)
                                     .cornerRadius(15)
                                 }
-                                
-                                
+
+                               
                             }
+                            NavigationLink(destination: PetCareView()){
+                                VStack(alignment: .leading, spacing: 12){
+                                    Image(systemName: "heart")
+                                        .font(.system(size: 24))
+                                    Text("Pet Care")
+                                        .bold()
+                                }
+                                .foregroundColor(primaryGreen)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding()
+                                .background(peach)
+                                .cornerRadius(15)
+                            }
+                            
                         }
                         
                         HStack {
