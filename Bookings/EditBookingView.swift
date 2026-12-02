@@ -10,6 +10,8 @@ import SwiftData
 
 struct EditBookingView: View {
     @AppStorage("isDarkMode") private var isDarkMode = false
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
     var background: Color {
         isDarkMode
         ? Color(red: 0.78, green: 0.74, blue: 0.66)
@@ -38,9 +40,39 @@ struct EditBookingView: View {
         ? Color(red: 0.82, green: 0.78, blue: 0.73)
         : .white
     }
-    var booking: Booking
+    @Bindable var booking: Booking
 
     var body: some View {
-        Text("Edit Booking")
+        Form{
+            Section("Booking Information"){
+                Text(booking.pet.petName)
+                Text(booking.service.serviceName)
+                Text("AED\(booking.service.servicePrice, specifier: "%.2f")")
+                Text(booking.bookingStatus)
+                
+            }
+            .listRowBackground(cardColor)
+            
+            Section("Edit Booking"){
+                DatePicker("Booking Date",
+                           selection: $booking.bookingDate,
+                           in: Date()...)
+            }
+            .listRowBackground(cardColor)
+            
+            Section(""){
+                Button("Save Changes"){
+                    
+                    dismiss()
+                }
+                .foregroundColor(primaryGreen)
+            }
+            .listRowBackground(cardColor)
+            
+        }
+        .navigationTitle("Edit Booking")
+        .scrollContentBackground(.hidden)
+        .background(background)
+        .tint(primaryGreen)
     }
 }

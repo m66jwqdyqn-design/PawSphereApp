@@ -37,6 +37,11 @@ struct HomeView: View {
         ? Color(red: 0.74, green: 0.58, blue: 0.48)
         : Color(red: 0.92, green: 0.81, blue: 0.73)
     }
+    var lavender: Color {
+        isDarkMode
+        ? Color(red: 0.66, green: 0.60, blue: 0.72)
+        : Color(red: 0.87, green: 0.84, blue: 0.91)
+    }
 
     var cardColor: Color {
         isDarkMode
@@ -147,6 +152,7 @@ struct HomeView: View {
                                     .foregroundColor(primaryGreen)
                                     .frame(maxWidth: .infinity, alignment: .leading)
                                     .padding()
+                                    .frame(height: 95)
                                     .background(lightGreen)
                                     .cornerRadius(15)
                                 }
@@ -161,6 +167,7 @@ struct HomeView: View {
                                     .foregroundColor(primaryGreen)
                                     .frame(maxWidth: .infinity, alignment: .leading)
                                     .padding()
+                                    .frame(height: 95)
                                     .background(peach)
                                     .cornerRadius(15)
                                 }
@@ -170,14 +177,19 @@ struct HomeView: View {
                             NavigationLink(destination: PetCareView()){
                                 VStack(alignment: .leading, spacing: 12){
                                     Image(systemName: "heart")
-                                        .font(.system(size: 24))
+                                        .font(.system(size: 45))
                                     Text("Pet Care")
                                         .bold()
+                                    Text("Manage vaccinations")
+                                        .font(.system(size: 12))
+                                        .foregroundColor(primaryGreen.opacity(0.8))
+                                    
                                 }
                                 .foregroundColor(primaryGreen)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .padding()
-                                .background(peach)
+                                .frame(height: 200)
+                                .background(lavender)
                                 .cornerRadius(15)
                             }
                             
@@ -185,7 +197,7 @@ struct HomeView: View {
                         
                         HStack {
                             
-                            Text("Next booking")
+                            Text("booking")
                                 .font(.system(size: 20))
                                 .bold()
                                 .foregroundColor(primaryGreen)
@@ -254,9 +266,7 @@ struct HomeView: View {
             }
         .navigationBarHidden(true)
         }
-    
     }
-
 
 #Preview {
     HomeView()

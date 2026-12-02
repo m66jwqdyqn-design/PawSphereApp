@@ -10,29 +10,46 @@ import SwiftData
 
 struct ServicesView: View {
     @Environment(\.modelContext) private var modelContext
-
+    @AppStorage("isDarkMode") private var isDarkMode = false
     @Query private var services: [Service]
     
+    var background: Color {
+        isDarkMode
+        ? Color(red: 0.78, green: 0.74, blue: 0.66)
+        : Color("backgroundColor")
+    }
+
+    var primaryGreen: Color {
+        isDarkMode
+        ? Color(red: 0.07, green: 0.22, blue: 0.18)
+        : Color("PrimaryColor")
+    }
+
+    var cardColor: Color {
+        isDarkMode
+        ? Color(red: 0.82, green: 0.78, blue: 0.73)
+        : .white
+    }
     var body: some View {
         List(services) { service in
             NavigationLink(destination: BookingView(service: service)) {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(service.serviceName)
                         .bold()
-                        .foregroundColor(Color("PrimaryColor"))
+                        .foregroundColor(primaryGreen)
                     
                     Text(service.serviceDescription)
                         .foregroundColor(.gray)
                     
                     Text("AED \(service.servicePrice, specifier: "%.2f")")
-                        .foregroundColor(Color("PrimaryColor"))
+                        .foregroundColor(primaryGreen)
                 }
             }
         }
         
         .navigationTitle("Store Services")
         .scrollContentBackground(.hidden)
-        .background(Color("backgroundColor"))
+        .background(background)
         .onAppear {
                     addServices()
                 }
@@ -54,7 +71,7 @@ struct ServicesView: View {
 
                     let service2 = Service(
                         id: UUID(),
-                        serviceName: "Bath & Dry",
+                        serviceName: "Bath and Dry",
                         serviceCategory: "Grooming",
                         serviceDescription: "Pet shampoo and blow dry",
                         servicePrice: 70,

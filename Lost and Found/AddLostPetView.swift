@@ -90,14 +90,8 @@ struct AddLostPetView: View {
                     RoundedRectangle(cornerRadius: 18)
                         .stroke(primaryGreen, lineWidth: 1)
                 )
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding()
-                .background(cardColor)
-                .cornerRadius(18)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 18)
-                        .stroke(primaryGreen, lineWidth: 1)
-                )
+                
+            
 
                 Text("Last Seen Information")
                     .font(.headline)
