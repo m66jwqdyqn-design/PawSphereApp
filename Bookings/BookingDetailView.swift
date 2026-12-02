@@ -107,9 +107,9 @@ struct BookingDetailView: View {
                     }label: {
                         HStack{
                             Image(systemName: "calendar")
-                            Text("Completed")
+                            Text("Cancelled")
                                Spacer()
-                            if booking.bookingStatus == "Completed"{
+                            if booking.bookingStatus == "Cancelled"{
                                 Image(systemName: "xmark.circle")
                             }
                         }
@@ -124,6 +124,7 @@ struct BookingDetailView: View {
         }
         .navigationTitle("Booking Details")
         .tint(primaryGreen)
+        
         .toolbar{
             ToolbarItem(placement: .navigationBarTrailing){
                 NavigationLink(destination: EditBookingView(booking: booking)){

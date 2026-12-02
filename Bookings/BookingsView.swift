@@ -48,7 +48,7 @@ struct BookingsView: View {
                         .listRowBackground(cardColor)
                 }else {
                     ForEach(mybookings) { booking in
-                        NavigationLink(destination: EditBookingView(booking: booking)){
+                        NavigationLink(destination: BookingDetailView(booking: booking)){
                             HStack(spacing: 15){
                                 Image(systemName: "calendar")
                                     .font(.system(size: 30))

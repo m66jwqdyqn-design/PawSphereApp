@@ -78,8 +78,32 @@ struct EditBookingView: View {
                     Text("Notes")
                         .font(.title2)
                         .bold()
+                    TextField("Enter notes",text: $booking.bookingNotes)
+                        .padding()
+                        .background(background)
+                        .cornerRadius(10)
+                }
+                .foregroundColor(primaryGreen)
+                .padding()
+                .background(cardColor)
+                .cornerRadius(15)
+                
+                Button{
+                    dismiss()
+                }label: {
+                    Text("Save Changes")
+                        .bold()
+                        .foregroundColor(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding()
+                        .background(primaryGreen)
+                        .cornerRadius(15)
                 }
             }
+            .padding()
         }
+        .navigationBarTitle("Edit Booking")
+        .tint(primaryGreen)
     }
+        
 }
