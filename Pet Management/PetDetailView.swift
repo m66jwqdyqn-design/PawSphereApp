@@ -29,7 +29,55 @@ struct PetDetailView: View {
         : .white
     }
     var body: some View {
-
-        Text(pet.petName)
+        ZStack {
+            background
+                .ignoresSafeArea()
+            ScrollView {
+                VStack(spacing: 10) {
+                    Image(systemName: "pawprint")
+                        .font(.system(size: 60))
+                    Text(pet.petName)
+                        .font(.largeTitle)
+                        .bold()
+                    
+                    Text(pet.petBreed)
+                }
+                .foregroundColor(primaryGreen)
+                .frame(maxWidth: .infinity)
+                .padding()
+                .background(cardColor)
+                .cornerRadius(15)
+                
+                VStack(alignment: .leading, spacing: 15) {
+                    Text("Name: \(pet.petName)")
+                    Text("Type: \(pet.petType)")
+                    Text("Gender: \(pet.gender)")
+                    Text("Breed: \(pet.petBreed)")
+                    Text("Age: \(pet.petAge)")
+                    Text("Weight \(pet.petWeight, specifier: "%.1f") kg")
+                }
+                .foregroundColor(primaryGreen)
+                .frame(maxWidth: .infinity)
+                .padding()
+                .background(cardColor)
+                .cornerRadius(15)
+                
+                VStack(alignment: .leading, spacing: 15) {
+                    Text("Description")
+                        .font(.title2)
+                        .bold()
+                    Text(pet.petDescription)
+                    
+                }
+                .foregroundColor(primaryGreen)
+                .frame(maxWidth: .infinity)
+                .padding()
+                .background(cardColor)
+                .cornerRadius(15)
+            }
+            .padding()
+        }
+        .navigationTitle("Pet Detail")
+        .tint(primaryGreen)
     }
 }
