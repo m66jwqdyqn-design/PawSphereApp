@@ -40,6 +40,14 @@ struct BookingsView: View {
             $0.pet.user.email.lowercased() == loggedInEmail
         }    }
     var body: some View {
+        VStack(spacing: 10){
+            Text("Lost & Found")
+            .font(.system(.largeTitle,design: .serif))
+            .bold()
+            .foregroundStyle(primaryGreen)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal)
+            
         NavigationStack{
             List{
                 if mybookings.isEmpty {
@@ -68,10 +76,10 @@ struct BookingsView: View {
                                         .foregroundColor(
                                             booking.bookingStatus == "Completed" ? .green :
                                                 
-                                            booking.bookingStatus == "Cancelled" ? .red :
-                                            
-                                                booking.bookingStatus == "Confirmed" ? .blue : .orange
+                                                booking.bookingStatus == "Cancelled" ? .red :
                                                 
+                                                booking.bookingStatus == "Confirmed" ? .blue : .orange
+                                            
                                         )
                                 }
                             }
@@ -79,9 +87,9 @@ struct BookingsView: View {
                         }
                         .listRowBackground(cardColor)
                     }
+                    
                 }
             }
-            .navigationTitle("Bookings")
             .scrollContentBackground(.hidden)
             .background(background)
             .toolbar{
@@ -91,6 +99,7 @@ struct BookingsView: View {
                 }
             }
         }
+    }
     }
 }
 

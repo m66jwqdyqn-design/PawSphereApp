@@ -62,9 +62,13 @@ struct HomeView: View {
                                 .bold()
                             //nav
                             Spacer()
-                            Image(systemName: "bell")
-                                .font(.system(size: 24))
-                                .foregroundStyle(primaryGreen)
+                            NavigationLink(destination: SettingsView()) {
+                                Image(systemName: "bell")
+                                    .font(.system(size: 24))
+                                    .foregroundStyle(primaryGreen)
+
+                            }
+                            
                         }
                         VStack(alignment: .leading,spacing: 5) {
                             if let user = users.first(where: {
@@ -90,13 +94,13 @@ struct HomeView: View {
                             Spacer()
                             NavigationLink(destination: MyPetsView()){
                                 Text("View all")
-                                    .font(.system(size: 14))
+                                    .font(.system(size: 14, design: .serif))
                                     .foregroundColor(primaryGreen)
                             }
                         }
                         if pets.isEmpty {
                             Text("You have no pets yet")
-                                .font(.system(size: 14))
+                                .font(.system(size: 14, design: .serif))
                                 .foregroundColor(.gray)
                         } else {
                             ScrollView(.horizontal, showsIndicators: false) {
@@ -135,7 +139,7 @@ struct HomeView: View {
                         }
                         
                         Text("Explore PawSphere")
-                            .font(.system(size: 20))
+                            .font(.system(size: 20, design: .serif))
                             .bold()
                             .foregroundStyle(primaryGreen)
                         
@@ -226,11 +230,11 @@ struct HomeView: View {
                                     .foregroundStyle(primaryGreen)
                                 VStack(alignment: .leading ,spacing: 8){
                                     Text("No upcoming bookings")
-                                        .font(.system(size: 16))
+                                        .font(.system(size: 16, design: .serif))
                                         .bold()
                                         .foregroundStyle(primaryGreen)
                                     Text("Book a service for your pet")
-                                        .font(.system(size: 13))
+                                        .font(.system(size: 13, design: .serif))
                                         .foregroundColor(.gray)
                                 }
                                 Spacer()

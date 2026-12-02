@@ -33,41 +33,62 @@ struct ProfileView: View {
           : .white
       }
     var body: some View {
-     List {
-         Section("Profile"){
-             HStack{
-                 Image(systemName: "person.circle")
-                 if let user = users.first(where: { $0.email == loggedInEmail }) {
-                     Text(user.username)
+        VStack{
+            Text("Profile")
+                .foregroundColor(primaryGreen)
+                .font(.system(.largeTitle, design: .serif))
+                .bold()
+                .padding(.horizontal, 20)
+        List {
+             Section(""){
+                 HStack{
+                     Image(systemName: "person.circle")
+                         .font(.system(size: 50))
+                     VStack(alignment: .leading, spacing: 5){
+                     if let user = users.first(where: { $0.email.lowercased() == loggedInEmail }) {
+                         Text(user.username)
+                     }
+                     Text(loggedInEmail)
+                         .foregroundColor(.secondary)
                  }
-             }
-             .foregroundStyle(primaryGreen)
-         }
-         Text(loggedInEmail)
-             .foregroundColor(.secondary)
-         
-         Section("Manage Pets"){
-             NavigationLink(destination: MyPetsView()) {
-                 Text("My Pets")
-             }
-             .foregroundStyle(primaryGreen)
-         }
-         NavigationLink(destination: SettingsView()) {
-             Text("Settings")
-         }
-         Section{
-             Button("Logout") {
-                 isLoggedIn = false
-                 loggedInEmail = ""
-             }
-             .foregroundColor(.red)
-         }
-         Section{
-             Text("PawSphere helps pet owners manage their pets, book care services, and keep track of their pets' health and well-being")
-                 .font(.caption)
-                 .foregroundColor(.secondary)
-         }
+                }
+                .foregroundStyle(primaryGreen)
+            }
+            
+            Section("Manage Pets"){
+                NavigationLink(destination: MyPetsView()) {
+                    HStack{
+                        Image(systemName: "pawprint.fill")
+                        Text("My Pets")
+                    }
+                    
+                }
+                .foregroundStyle(primaryGreen)
+            }
+            NavigationLink(destination: SettingsView()) {
+                HStack{
+                    Image(systemName: "gearshape")
+                    Text("Settings")
+                }
+                .foregroundColor(primaryGreen)
+            }
+            Section{
+                Button("Logout") {
+                    isLoggedIn = false
+                    loggedInEmail = ""
+                }
+                .foregroundColor(.red)
+            }
+            Section{
+                Text("PawSphere helps pet owners manage their pets, and find lost pets.")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+            }
         }
+        .scrollContentBackground(.hidden)
+        .background(background.ignoresSafeArea())
+        .tint(primaryGreen)
+    }
     }
 }
 

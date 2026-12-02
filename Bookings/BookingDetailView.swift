@@ -110,7 +110,7 @@ struct BookingDetailView: View {
                             Text("Cancelled")
                                Spacer()
                             if booking.bookingStatus == "Cancelled"{
-                                Image(systemName: "xmark.circle")
+                                Image(systemName: "xmark")
                             }
                         }
                         .foregroundColor(.red)
@@ -122,7 +122,7 @@ struct BookingDetailView: View {
             }
             .padding()
         }
-        .navigationTitle("Booking Details")
+        //.navigationTitle("Booking Details")
         .tint(primaryGreen)
         
         .toolbar{
