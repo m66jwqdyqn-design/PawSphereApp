@@ -30,8 +30,25 @@ struct BookingDetailView: View {
     }
     
     var body: some View {
-
-        Text("Booking Details")
+        ZStack{
+            background
+                .ignoresSafeArea()
+            ScrollView{
+                VStack(spacing: 12) {
+                    Image(systemName: "calendar")
+                        .font(.system(size: 50))
+                    Text(booking.service.serviceName)
+                        .font(.title)
+                        .bold()
+                    Text(booking.pet.petName)
+                    Text(booking.bookingStatus)
+                        .bold()
+                }
+                
+            }
+        }
+        
+        }
 
     }
-}
+
