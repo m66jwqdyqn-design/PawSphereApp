@@ -14,6 +14,7 @@ struct BookingView: View {
         @Environment(\.dismiss) private var dismiss
         @AppStorage("isDarkMode") private var isDarkMode = false
         @AppStorage("loggedInEmail") private var loggedInEmail = ""
+        @AppStorage("notificationsEnabled") private var notificationsEnabled = false
 
         @Query private var pets: [Pet]
 
@@ -119,6 +120,12 @@ struct BookingView: View {
                 do {
 
                     try modelContext.save()
+                    if notificationsEnabled {
+                        let content = UNMutableNotificationContent()
+                        content.title = "Booking Reminder"
+                        
+                    }
+                        
                     success = true
 
                 } catch {
