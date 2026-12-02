@@ -60,6 +60,25 @@ struct EditBookingView: View {
                 .padding()
                 .background(lightGreen)
                 .cornerRadius(15)
+                
+                VStack(alignment: .leading, spacing: 15){
+                    DatePicker(
+                        "Appointment",
+                        selection: $booking.bookingDate,
+                        in: Date()...,
+                        displayedComponents: [.date, .hourAndMinute]
+                    )
+                }
+                .foregroundColor(primaryGreen)
+                .padding()
+                .background(cardColor)
+                .cornerRadius(15)
+                
+                VStack(alignment: .leading, spacing: 15) {
+                    Text("Notes")
+                        .font(.title2)
+                        .bold()
+                }
             }
         }
     }
