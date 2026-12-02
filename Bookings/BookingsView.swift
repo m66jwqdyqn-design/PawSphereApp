@@ -65,7 +65,14 @@ struct BookingsView: View {
                                     Text(booking.bookingDate, style: .time)
                                         .font(.caption)
                                     Text(booking.bookingStatus)
-                                        .foregroundColor(.orange)
+                                        .foregroundColor(
+                                            booking.bookingStatus == "Completed" ? .green :
+                                                
+                                            booking.bookingStatus == "Cancelled" ? .red :
+                                            
+                                                booking.bookingStatus == "Confirmed" ? .blue : .orange
+                                                
+                                        )
                                 }
                             }
                             .padding(.vertical, 10)
