@@ -141,7 +141,7 @@ struct HomeView: View {
                         
                         
                         HStack(spacing: 10){
-                            VStack(spacing: 10){
+                            
                                 NavigationLink(destination: MyPetsView()){
                                     VStack(alignment: .leading, spacing: 12){
                                         Image(systemName: "pawprint")
@@ -173,25 +173,7 @@ struct HomeView: View {
                                 }
 
                                
-                            }
-                            NavigationLink(destination: PetCareView()){
-                                VStack(alignment: .leading, spacing: 12){
-                                    Image(systemName: "heart")
-                                        .font(.system(size: 45))
-                                    Text("Pet Care")
-                                        .bold()
-                                    Text("Manage vaccinations")
-                                        .font(.system(size: 12))
-                                        .foregroundColor(primaryGreen.opacity(0.8))
-                                    
-                                }
-                                .foregroundColor(primaryGreen)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding()
-                                .frame(height: 200)
-                                .background(lavender)
-                                .cornerRadius(15)
-                            }
+                            
                             
                         }
                         
@@ -255,7 +237,7 @@ struct HomeView: View {
                             }
                             .padding()
                                     .frame(height: 100)
-                                    .background(cardColor)
+                                    .background(lavender)
                                     .cornerRadius(16)
                         }
                     }
