@@ -13,13 +13,13 @@ struct BookingsView: View {
     @Query private var abooking: [Booking]
     @AppStorage("isDarkMode") private var isDarkMode = false
     @AppStorage("loggedInEmail") private var loggedInEmail = ""
-
+    
     var background: Color {
         isDarkMode
         ? Color(red: 0.78, green: 0.74, blue: 0.66)
         : Color("backgroundColor")
     }
-
+    
     var primaryGreen: Color {
         isDarkMode
         ? Color(red: 0.07, green: 0.22, blue: 0.18)
@@ -40,69 +40,61 @@ struct BookingsView: View {
             $0.pet.user.email.lowercased() == loggedInEmail
         }    }
     var body: some View {
-        VStack(spacing: 10){
-            Text("Lost & Found")
-            .font(.system(.largeTitle,design: .serif))
-            .bold()
-            .foregroundStyle(primaryGreen)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal)
-            
         NavigationStack{
-            List{
-                if mybookings.isEmpty {
-                    Text("You have no bookings found")
-                        .foregroundColor(.secondary)
-                        .listRowBackground(cardColor)
-                }else {
-                    ForEach(mybookings) { booking in
-                        NavigationLink(destination: BookingDetailView(booking: booking)){
-                            HStack(spacing: 15){
-                                Image(systemName: "calendar")
-                                    .font(.system(size: 30))
-                                    .foregroundColor(primaryGreen)
-                                VStack(alignment: .leading, spacing: 8){
-                                    Text(booking.service.serviceName)
-                                        .font(.headline)
-                                        .foregroundColor(primaryGreen)
-                                    
-                                    Text(booking.pet.petName)
-                                        .foregroundColor(primaryGreen)
-                                    
-                                    Text(booking.bookingDate, style: .date)
-                                    Text(booking.bookingDate, style: .time)
-                                        .font(.caption)
-                                    Text(booking.bookingStatus)
-                                        .foregroundColor(
-                                            booking.bookingStatus == "Completed" ? .green :
-                                                
-                                                booking.bookingStatus == "Cancelled" ? .red :
-                                                
-                                                booking.bookingStatus == "Confirmed" ? .blue : .orange
-                                            
-                                        )
-                                }
-                            }
-                            .padding(.vertical, 10)
-                        }
-                        .listRowBackground(cardColor)
-                    }
-                    
-                }
-            }
-            .scrollContentBackground(.hidden)
-            .background(background)
-            .toolbar{
-                NavigationLink(destination: ServicesView()){
-                    Image(systemName: "plus")
+            ZStack {
+                background
+                    .ignoresSafeArea()
+                VStack{
+                    Text("Bookings")
                         .foregroundColor(primaryGreen)
+                        .font(.system(.largeTitle, design: .serif))
+                        .bold()
+                    List{
+                        if mybookings.isEmpty {
+                            Text("You have no bookings found")
+                                .foregroundColor(.secondary)
+                                .listRowBackground(cardColor)
+                        }else {
+                            ForEach(mybookings) { booking in
+                                NavigationLink(destination: BookingDetailView(booking: booking)){
+                                    HStack(spacing: 15){
+                                        Image(systemName: "calendar")
+                                            .font(.system(size: 30))
+                                            .foregroundColor(primaryGreen)
+                                        VStack(alignment: .leading, spacing: 8){
+                                            Text(booking.service.serviceName)
+                                                .font(.headline)
+                                                .foregroundColor(primaryGreen)
+                                            
+                                            Text(booking.pet.petName)
+                                                .foregroundColor(primaryGreen)
+                                            
+                                            Text(booking.bookingDate, style: .date)
+                                            Text(booking.bookingDate, style: .time)
+                                                .font(.caption)
+                                            Text(booking.bookingStatus)
+                                                .foregroundColor(
+                                                    booking.bookingStatus == "Completed" ? .green :
+                                                        
+                                                        booking.bookingStatus == "Cancelled" ? .red :
+                                                        
+                                                        booking.bookingStatus == "Confirmed" ? .blue : .orange
+                                                    
+                                                )
+                                        }
+                                    }
+                                    .padding(.vertical, 10)
+                                }
+                                .listRowBackground(cardColor)
+                            }
+                            
+                        }
+                    }
+                    .scrollContentBackground(.hidden)
                 }
             }
+            .tint(primaryGreen)
         }
     }
-    }
 }
-
-#Preview {
-    BookingsView()
-}
+            
