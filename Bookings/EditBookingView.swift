@@ -43,36 +43,24 @@ struct EditBookingView: View {
     @Bindable var booking: Booking
 
     var body: some View {
-        Form{
-            Section("Booking Information"){
-                Text(booking.pet.petName)
-                Text(booking.service.serviceName)
-                Text("AED\(booking.service.servicePrice, specifier: "%.2f")")
-                Text(booking.bookingStatus)
-                
-            }
-            .listRowBackground(cardColor)
-            
-            Section("Edit Booking"){
-                DatePicker("Booking Date",
-                           selection: $booking.bookingDate,
-                           in: Date()...)
-            }
-            .listRowBackground(cardColor)
-            
-            Section(""){
-                Button("Save Changes"){
-                    
-                    dismiss()
+        ZStack {
+            background
+                .ignoresSafeArea()
+            ScrollView {
+                VStack(spacing: 12) {
+                    Image(systemName: "calendar")
+                        .font(.system(size: 45))
+                    Text(booking.service.serviceName)
+                        .font(.title2)
+                        .bold()
+                    Text(booking.pet.petName)
                 }
                 .foregroundColor(primaryGreen)
+                .frame(maxWidth: .infinity)
+                .padding()
+                .background(lightGreen)
+                .cornerRadius(15)
             }
-            .listRowBackground(cardColor)
-            
         }
-        .navigationTitle("Edit Booking")
-        .scrollContentBackground(.hidden)
-        .background(background)
-        .tint(primaryGreen)
     }
 }
