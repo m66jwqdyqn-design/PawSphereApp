@@ -125,6 +125,7 @@ struct BookingView: View {
                         content.title = "Booking Reminder"
                         content.body = "Dont forget your pet appointment"
                         content.sound = .default
+                        
                         let reminderDate = date.addingTimeInterval(-3600)
                         let dateComponents = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: reminderDate)
                         let trigger = UNCalendarNotificationTrigger(dateMatching: dateComponents, repeats: false)
