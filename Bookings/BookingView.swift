@@ -51,6 +51,15 @@ struct BookingView: View {
         ? Color(red: 0.82, green: 0.78, blue: 0.73)
         : .white
     }
+    var myPets: [Pet] {
+        var result: [Pet] = []
+        for pet in pets{
+            if pet.user.email.lowercased() == loggedInEmail{
+                    result.append(pet)
+                }
+            }
+        return result
+        }
     let service: Service
     var body: some View {
 
@@ -69,9 +78,7 @@ struct BookingView: View {
                 Picker("Select a pet", selection: $selectedPet) {
                     Text("Select Pet")
                         .tag(nil as Pet?)
-                    ForEach(pets.filter {
-                $0.user.email.lowercased() == loggedInEmail
-                }) { pet in
+                    ForEach(myPets){pet in
                     Text(pet.petName).tag(pet as Pet?)
                                         }
                 }
