@@ -144,20 +144,16 @@ struct SignUpView: View {
 
             message = "Passwords do not match"
 
-        } else if users.contains(where: {
-            $0.email.lowercased() == email.lowercased()
-        }) {
-
-            message = "Email is already registered"
-
-        } else if users.contains(where: {
-            $0.username == username
-        }) {
-
-            message = "Username is already taken"
-
-        } else {
-
+        }  else {
+            for user in users {
+                if user.email.lowercased() == email.lowercased(){
+                    message = "Email already in use"
+                    return
+                }else if user.username == username {
+                    message = "Username already in use"
+                    return
+                }
+            }
             let newUser = User(
                 email: email.lowercased(),
                 username: username,

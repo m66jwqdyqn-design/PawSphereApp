@@ -99,14 +99,17 @@ struct LoginView: View {
     func login() {
         if email.isEmpty || password.isEmpty {
             message = "Please fill in all fields"
-        } else if users.contains(where: {
-            $0.email == email.lowercased() && $0.password == password
-        }) {
-            loggedInEmail = email.lowercased()
-            isLoggedIn = true
-            message = ""
-        } else {
-            message = "Incorrect email or password"
+        }  else {
+            for user in users {
+                if user.email == email.lowercased() &&
+                    user.password == password {
+                    loggedInEmail = email.lowercased()
+                    isLoggedIn = true
+                    message = ""
+                    return
+                }
+            }
+            message = "Invalid email or password"
         }
     }
 }

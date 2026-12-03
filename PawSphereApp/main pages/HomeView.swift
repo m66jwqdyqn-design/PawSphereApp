@@ -71,14 +71,14 @@ struct HomeView: View {
                             
                         }
                         VStack(alignment: .leading,spacing: 5) {
-                            if let user = users.first(where: {
-                                $0.email.lowercased() == loggedInEmail
-                            }) {
-
-                                Text("Hello, \(user.username)")
-                                    .foregroundColor(primaryGreen)
-                                    .font(.system(.title2, design: .serif))
-                                    .bold()
+                            ForEach(users){ user in
+                                if user.email == loggedInEmail {
+                                    Text("Hello, \(user.username)")
+                                        .foregroundColor(primaryGreen)
+                                        .font(.system(.title2, design: .serif))
+                                        .bold()
+                                }
+                                
                             }
                             Text("A little care for every paw ")
                                 .font(.system(size: 15))

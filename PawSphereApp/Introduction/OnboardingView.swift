@@ -9,7 +9,7 @@ import SwiftUI
 
 struct OnboardingView: View {
 
-    @State private var goToWelcome = false
+    
     @State private var page = 0
 
     let images = ["on1", "on2", "on3"]
@@ -23,7 +23,6 @@ struct OnboardingView: View {
     var body: some View {
 
         NavigationStack {
-            GeometryReader { geo in
                 ZStack {
 
                     Color("backgroundColor")
@@ -84,23 +83,18 @@ struct OnboardingView: View {
                             Image("on1")
                                 .resizable()
                                 .scaledToFit()
-                                .frame(
-                                    width: geo.size.width,
-                                    height: geo.size.height * 0.45,
-                                    alignment: .bottom
-                                )
-                                .clipped()
-                                .offset(y: geo.safeAreaInsets.bottom)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 395)
+                                
+                                
 
                         } else {
 
                             Image(images[page])
                                 .resizable()
                                 .scaledToFit()
-                                .frame(
-                                    width: geo.size.width,
-                                    height: geo.size.height * 0.55
-                                )
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 450)
                                 .padding(.top, 10)
 
                             Text(titles[page])
@@ -127,9 +121,7 @@ struct OnboardingView: View {
 
                             if page == 2 {
 
-                                Button {
-                                    goToWelcome = true
-                                } label: {
+                                NavigationLink(destination: WelcomeView()){
                                     HStack {
                                         Text("Get Started")
                                         Image(systemName: "arrow.right")
@@ -178,15 +170,11 @@ struct OnboardingView: View {
                                 .frame(height: 25)
                         }
                     }
-                    .frame(
-                        width: geo.size.width,
-                        height: geo.size.height
-                    )
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    
                 }
-            }
-            .navigationDestination(isPresented: $goToWelcome) {
-                WelcomeView()
-            }
+            
+            
         }
     }
 }

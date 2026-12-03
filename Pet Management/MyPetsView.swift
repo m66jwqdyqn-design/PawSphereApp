@@ -80,13 +80,27 @@ struct MyPetsView: View {
                             
                             HStack(spacing: 15) {
                                 
-                                Image(systemName:
-                                        pet.petType == "Cat" ? "cat.fill":
-                                        pet.petType == "Dog" ? "dog.fill":
-                                        pet.petType == "Bird" ? "bird.fill": "pawprint.fill"
-                                )
-                                .font(.system(size: 30))
-                                .foregroundColor(primaryGreen)
+                                if pet.petType == "Cat" {
+                                    Image(systemName: "cat.fill")
+                                        .font(.system(size: 30))
+                                        .foregroundColor(primaryGreen)
+                                        
+                                }else if pet.petType == "Dog" {
+                                    Image(systemName: "dog.fill")
+                                        .font(.system(size: 30))
+                                        .foregroundColor(primaryGreen)
+                                        
+                                } else if pet.petType == "Bird" {
+                                    Image(systemName: "bird.fill")
+                                        .font(.system(size: 30))
+                                        .foregroundColor(primaryGreen)
+                                        
+                                }else {
+                                    Image(systemName: "pawprint.fill")
+                                        .font(.system(size: 30))
+                                        .foregroundColor(primaryGreen)
+                                        
+                                }
                                 
                                 VStack(alignment: .leading, spacing: 5) {
                                     
@@ -137,7 +151,7 @@ struct MyPetsView: View {
         }
         .toolbar {
 
-            ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItem(placement: .navigationBarTrailing) {
 
                 NavigationLink(destination: AddPetView()) {
                     HStack(spacing: 5){
