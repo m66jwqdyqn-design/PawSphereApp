@@ -116,7 +116,7 @@ struct MyPetsView: View {
                         for index in indexSet {
                             let pet = currentPets[index]
                             
-                            if booking.contains(where: {$0.pet.id == pet.id}){
+                            if bookings.contains(where: {$0.pet.id == pet.id}){
                                 showAlert = true
                             }else {
                                 modelContext.delete(pet)
@@ -131,7 +131,7 @@ struct MyPetsView: View {
     }
         .tint(primaryGreen)
         .alert("cannot delete pet", isPresented: $showAlert){
-            Button("OK": .cancel){}
+            Button("OK" , role: .cancel){}
         }message: {
             Text("this pet has a booking")
         }
