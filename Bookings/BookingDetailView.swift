@@ -2,7 +2,7 @@
 //  BookingDetailView.swift
 //  PawSphereApp
 //
-//  Created by Maryam Ahmad on 02/12/2026.
+//  Created by Maryam Ahmad 
 //
 
 import SwiftUI
@@ -47,7 +47,7 @@ struct BookingDetailView: View {
                 .foregroundColor(primaryGreen)
                 .frame(maxWidth: .infinity)
                 .padding()
-                .background(cardColor)
+                .background(background)
                 .cornerRadius(15)
                 
                 VStack(alignment: .leading, spacing: 15){
@@ -62,6 +62,7 @@ struct BookingDetailView: View {
                     Text(booking.bookingDate, style: .time)
                     Text("Notes: \(booking.bookingNotes)")
                 }
+
                 .foregroundColor(primaryGreen)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
@@ -110,7 +111,7 @@ struct BookingDetailView: View {
                             Text("Cancelled")
                                Spacer()
                             if booking.bookingStatus == "Cancelled"{
-                                Image(systemName: "xmark")
+                                Image(systemName: "xmark.circle")
                             }
                         }
                         .foregroundColor(.red)
@@ -122,13 +123,16 @@ struct BookingDetailView: View {
             }
             .padding()
         }
-        //.navigationTitle("Booking Details")
+        .navigationTitle("Booking Details")
         .tint(primaryGreen)
         
         .toolbar{
             ToolbarItem(placement: .navigationBarTrailing){
                 NavigationLink(destination: EditBookingView(booking: booking)){
-                    Text("Edit")
+                    HStack(spacing: 3){
+                        Image(systemName: "pencil")
+                        Text("Edit")
+                    }
                 }
             }
         }

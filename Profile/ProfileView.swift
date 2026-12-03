@@ -2,7 +2,7 @@
 //  ProfileView.swift
 //  PawSphereApp
 //
-//  Created by Maryam Ahmad on 29/11/2026.
+//  Created by Maryam Ahmad
 //
 
 import SwiftUI
@@ -51,9 +51,10 @@ struct ProfileView: View {
                             ForEach(users){ user in
                                 if user.email.lowercased() == loggedInEmail{
                                     Text(user.username)
+                                    Text(loggedInEmail)
+                                        .foregroundColor(.secondary)
                                 }
-                                Text(loggedInEmail)
-                                    .foregroundColor(.secondary)
+                                
                             }
                         }
                     }

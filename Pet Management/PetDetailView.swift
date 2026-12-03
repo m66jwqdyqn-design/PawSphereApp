@@ -2,7 +2,7 @@
 //  PetDetailView.swift
 //  PawSphereApp
 //
-//  Created by Maryam Ahmad on 01/12/2026.
+//  Created by Maryam Ahmad 
 //
 
 import SwiftUI
@@ -21,6 +21,11 @@ struct PetDetailView: View {
         isDarkMode
         ? Color(red: 0.07, green: 0.22, blue: 0.18)
         : Color("PrimaryColor")
+    }
+    var peach: Color {
+        isDarkMode
+        ? Color(red: 0.74, green: 0.58, blue: 0.48)
+        : Color(red: 0.92, green: 0.81, blue: 0.73)
     }
 
     var cardColor: Color {
@@ -45,7 +50,7 @@ struct PetDetailView: View {
                 .foregroundColor(primaryGreen)
                 .frame(maxWidth: .infinity)
                 .padding()
-                .background(cardColor)
+                .background(background)
                 .cornerRadius(15)
                 
                 VStack(alignment: .leading, spacing: 15) {
@@ -59,7 +64,7 @@ struct PetDetailView: View {
                 .foregroundColor(primaryGreen)
                 .frame(maxWidth: .infinity)
                 .padding()
-                .background(cardColor)
+                .background(peach)
                 .cornerRadius(15)
                 
                 VStack(alignment: .leading, spacing: 15) {
@@ -72,7 +77,7 @@ struct PetDetailView: View {
                 .foregroundColor(primaryGreen)
                 .frame(maxWidth: .infinity)
                 .padding()
-                .background(cardColor)
+                .background(background)
                 .cornerRadius(15)
             }
             .padding()

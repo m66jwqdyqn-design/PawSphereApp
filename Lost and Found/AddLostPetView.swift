@@ -2,7 +2,7 @@
 //  AddLostPetView.swift
 //  PawSphereApp
 //
-//  Created by Maryam Ahmad on 30/11/2026.
+//  Created by Maryam Ahmad 
 //
 
 import SwiftUI
@@ -140,7 +140,7 @@ struct AddLostPetView: View {
                 )
 
                 TextField(
-                    "Pet Description",
+                    "Pet Description (Optional)",
                     text: $petDescription,
                     axis: .vertical
                 )
@@ -173,7 +173,6 @@ struct AddLostPetView: View {
 
                     if petName.isEmpty ||
                         area.isEmpty ||
-                        petDescription.isEmpty ||
                         contactInfo.isEmpty {
 
                         showMissingAlert = true
