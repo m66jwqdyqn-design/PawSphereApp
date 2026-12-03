@@ -15,6 +15,27 @@ struct HomeView: View {
     @Query private var pets: [Pet]
     @Query(sort: \Booking.bookingDate) private var bookings: [Booking]
     
+    var myPets: [Pet] {
+        var result: [Pet] = []
+        for pet in pets {
+            if pet.user.email == loggedInEmail {
+                result.append(pet)
+            }
+        }
+        return result
+    }
+    
+    var nextBooking: Booking? {
+        for booking in bookings {
+            if booking.pet.user.email.lowercased() == loggedInEmail && booking.bookingDate >= Date() &&
+                booking.bookingStatus != "Cancelled" &&
+                booking.bookingStatus != "Completed"{
+                return booking
+            }
+        }
+        return nil
+    }
+    
     var background: Color {
         isDarkMode
         ? Color(red: 0.78, green: 0.74, blue: 0.66)
@@ -98,14 +119,14 @@ struct HomeView: View {
                                     .foregroundColor(primaryGreen)
                             }
                         }
-                        if pets.isEmpty {
+                        if myPets.isEmpty {
                             Text("You have no pets yet")
                                 .font(.system(size: 14, design: .serif))
                                 .foregroundColor(primaryGreen .opacity(0.8))
                         } else {
                             ScrollView(.horizontal, showsIndicators: false) {
                                 HStack(spacing: 10) {
-                                    ForEach(pets) { pet in
+                                    ForEach(myPets) { pet in
                                         
                                         HStack(spacing: 10){
                                             Image(systemName: "pawprint")
@@ -197,7 +218,7 @@ struct HomeView: View {
                                     .foregroundColor(primaryGreen)
                             }
                         }
-                        if let booking = bookings.first{
+                        if let booking = nextBooking{
                             NavigationLink(destination: EditBookingView(booking: booking)) {
                                 HStack(spacing: 15){
                                     Image(systemName: "calendar")

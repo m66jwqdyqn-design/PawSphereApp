@@ -39,11 +39,17 @@ struct MyPetsView: View {
     }
 
     var myPets: [Pet] {
-        pets.filter {
-            $0.user.email.lowercased() == loggedInEmail &&
-            (selctedType == "All" || $0.petType == selctedType)
+        var result: [Pet] = []
+        for pet in pets{
+            if pet.user.email.lowercased() == loggedInEmail{
+                if selctedType == "All" || pet.petType == selctedType{
+                    result.append(pet)
+                }
+            }
+                
+            }
+        return result
         }
-    }
 
     var body: some View {
         ZStack{
@@ -130,7 +136,14 @@ struct MyPetsView: View {
                         for index in indexSet {
                             let pet = currentPets[index]
                             
-                            if bookings.contains(where: {$0.pet.id == pet.id}){
+                            var hasBooking = false
+                            for booking in bookings {
+                                if booking.pet.id == pet.id {
+                                    hasBooking = true
+                                }
+                            }
+                            
+                            if hasBooking {
                                 showAlert = true
                             }else {
                                 modelContext.delete(pet)

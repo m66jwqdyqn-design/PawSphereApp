@@ -48,11 +48,13 @@ struct ProfileView: View {
                         Image(systemName: "person.circle")
                             .font(.system(size: 50))
                         VStack(alignment: .leading, spacing: 5){
-                            if let user = users.first(where: { $0.email.lowercased() == loggedInEmail }) {
-                                Text(user.username)
+                            ForEach(users){ user in
+                                if user.email.lowercased() == loggedInEmail{
+                                    Text(user.username)
+                                }
+                                Text(loggedInEmail)
+                                    .foregroundColor(.secondary)
                             }
-                            Text(loggedInEmail)
-                                .foregroundColor(.secondary)
                         }
                     }
                     .foregroundStyle(primaryGreen)

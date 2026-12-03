@@ -36,9 +36,14 @@ struct BookingsView: View {
         : .white
     }
     var mybookings: [Booking] {
-        abooking.filter{
-            $0.pet.user.email.lowercased() == loggedInEmail
-        }    }
+        var result: [Booking] = []
+        for booking in abooking {
+            if booking.pet.user.email.lowercased() == loggedInEmail {
+                result.append(booking)
+            }
+        }
+        return result
+          }
     var body: some View {
         NavigationStack{
             ZStack {
