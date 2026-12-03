@@ -54,6 +54,7 @@ struct BookingsView: View {
                         .foregroundColor(primaryGreen)
                         .font(.system(.largeTitle, design: .serif))
                         .bold()
+                        .padding(.leading, 20)
                     List{
                         if mybookings.isEmpty {
                             Text("You have no bookings found")

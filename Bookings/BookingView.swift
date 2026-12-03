@@ -79,7 +79,19 @@ struct BookingView: View {
                     Text("Select Pet")
                         .tag(nil as Pet?)
                     ForEach(myPets){pet in
-                    Text(pet.petName).tag(pet as Pet?)
+                        if pet.petType == "Cat"{
+                            Label(pet.petName, systemImage: "cat.fill")
+                                .tag(pet as Pet?)
+                        }else if pet.petType == "Dog"{
+                            Label(pet.petName, systemImage: "dog.fill")
+                                .tag(pet as Pet?)
+                        }else if pet.petType == "Bird"{
+                            Label(pet.petName, systemImage: "bird.fill")
+                                .tag(pet as Pet?)
+                        }else{
+                            Label(pet.petName, systemImage: "pawprint.fill")
+                                .tag(pet as Pet?)
+                        }
                                         }
                 }
             }

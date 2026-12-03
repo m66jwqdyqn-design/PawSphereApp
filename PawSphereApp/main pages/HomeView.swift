@@ -145,14 +145,10 @@ struct HomeView: View {
                                                     .foregroundColor(primaryGreen .opacity(0.8))
                                                 
                                             }
-                                            Spacer()
-                                            Image(systemName: "chevron.right")
-                                                .font(.system(size: 14))
-                                                .foregroundColor(.gray)
                                             
                                         }
                                         .padding(12)
-                                        .background(cardColor)
+                                        .background(background)
                                         .cornerRadius(15)
                                     }
                                 }

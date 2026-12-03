@@ -41,6 +41,7 @@ struct ProfileView: View {
                 .foregroundColor(primaryGreen)
                 .font(.system(.largeTitle, design: .serif))
                 .bold()
+                .padding(.leading, 20)
                 
             List {
                 Section(""){
