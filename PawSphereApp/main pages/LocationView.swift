@@ -107,7 +107,7 @@ struct LocationView: View {
                              : "Al Majaz, Sharjah")
                         .foregroundColor(.gray)
                         
-                        Text("Daily - 9:00am - 6:00pm")
+                        Text("Week Days - 9:00am - 6:00pm")
                             .foregroundColor(primaryGreen)
                         
                         Text("Weekend - 10:00am - 8:00pm")

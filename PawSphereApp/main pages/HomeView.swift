@@ -77,18 +77,18 @@ struct HomeView: View {
 
                                 Text("Hello, \(user.username)")
                                     .foregroundColor(primaryGreen)
-                                    .font(.system(.largeTitle, design: .serif))
+                                    .font(.system(.title2, design: .serif))
                                     .bold()
                             }
                             Text("A little care for every paw ")
                                 .font(.system(size: 15))
-                                .foregroundColor(.gray)
+                                .foregroundColor(primaryGreen .opacity(0.8))
                             
                         }
                         HStack{
                             Text("Your Pets")
                                 .foregroundColor(primaryGreen)
-                                .font(.system(size: 20))
+                                .font(.system(size: 20, design: .serif))
                                 .bold()
                             
                             Spacer()
@@ -101,7 +101,7 @@ struct HomeView: View {
                         if pets.isEmpty {
                             Text("You have no pets yet")
                                 .font(.system(size: 14, design: .serif))
-                                .foregroundColor(.gray)
+                                .foregroundColor(primaryGreen .opacity(0.8))
                         } else {
                             ScrollView(.horizontal, showsIndicators: false) {
                                 HStack(spacing: 10) {
@@ -121,7 +121,7 @@ struct HomeView: View {
                                                     .foregroundColor(primaryGreen)
                                                 Text(pet.petAge)
                                                     .font(.system(size: 14))
-                                                    .foregroundColor(.gray)
+                                                    .foregroundColor(primaryGreen .opacity(0.8))
                                                 
                                             }
                                             Spacer()
@@ -184,7 +184,7 @@ struct HomeView: View {
                         HStack {
                             
                             Text("booking")
-                                .font(.system(size: 20))
+                                .font(.system(size: 20, design: .serif))
                                 .bold()
                                 .foregroundColor(primaryGreen)
                             
@@ -204,8 +204,8 @@ struct HomeView: View {
                                         .font(Font.system(size: 24))
                                         .foregroundStyle(primaryGreen)
                                     VStack(alignment: .leading ,spacing: 8){
-                                        Text("\(booking.pet.petName) · \(booking.service.serviceName)")
-                                            .font(.system(size: 16))
+                                        Text("\(booking.pet.petName) - \(booking.service.serviceName)")
+                                            .font(.system(size: 16, design: .serif))
                                             .bold()
                                             .foregroundColor(primaryGreen)
                                         Text(booking.bookingDate.formatted(
@@ -213,13 +213,13 @@ struct HomeView: View {
                                             time: .shortened
                                         ) )
                                         .font(.system(size: 13))
-                                        .foregroundColor(.gray)
+                                        .foregroundColor(primaryGreen .opacity(0.8))
                                     }
                                     Spacer()
                                 }
                                 .padding()
                                         .frame(height: 100)
-                                        .background(cardColor)
+                                        .background(lavender)
                                         .cornerRadius(16)
                                 
                             }
@@ -241,7 +241,7 @@ struct HomeView: View {
                             }
                             .padding()
                                     .frame(height: 100)
-                                    .background(lavender)
+                                    .background(cardColor)
                                     .cornerRadius(16)
                         }
                     }

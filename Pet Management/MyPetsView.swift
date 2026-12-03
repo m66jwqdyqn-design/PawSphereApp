@@ -16,6 +16,8 @@ struct MyPetsView: View {
     @AppStorage("loggedInEmail") private var loggedInEmail = ""
 
     @Query private var pets: [Pet]
+    @Query private var bookings: [Booking]
+    @State private var showAlert = false
 
     @State private var selctedType = "All"
     var background: Color {
@@ -44,82 +46,105 @@ struct MyPetsView: View {
     }
 
     var body: some View {
-
-        List {
-            Picker("Pet Type", selection: $selctedType) {
-                Text("All").tag("All")
-                Text("Cat").tag("Cat")
-                Text("Dog").tag("Dog")
-                Text("Bird").tag("Bird")
-                Text("Other").tag("Other")
-            }
-            .pickerStyle(.segmented)
-            .listRowBackground(background)
-            
-            if myPets.isEmpty {
-
-                Text("No pets found in this category")
-                    .foregroundColor(.secondary)
-                    .listRowBackground(cardColor)
-
-            } else {
-
-                ForEach(myPets) { pet in
-
-                    NavigationLink(destination: PetDetailView(pet: pet)) {
-
-                        HStack(spacing: 15) {
-
-                            Image(systemName:
-                                    pet.petType == "Cat" ? "cat.fill":
-                                    pet.petType == "Dog" ? "dog.fill":
-                                    pet.petType == "Bird" ? "bird.fill": "pawprint.fill"
-                            )
+        ZStack{
+            background
+                .ignoresSafeArea()
+            VStack(alignment: .leading){
+                Text("My Pets")
+                    .foregroundStyle(primaryGreen)
+                    .font(.system(.largeTitle, design: .serif))
+                    .bold()
+                    .padding(.horizontal, 20)
+            List {
+                Picker("Pet Type", selection: $selctedType) {
+                    Text("All").tag("All")
+                    Text("Cat").tag("Cat")
+                    Text("Dog").tag("Dog")
+                    Text("Bird").tag("Bird")
+                    Text("Other").tag("Other")
+                }
+                .pickerStyle(.segmented)
+                .listRowBackground(background)
+                
+                if myPets.isEmpty {
+                    
+                    Text("No pets found in this category")
+                        .foregroundColor(.secondary)
+                        .listRowBackground(cardColor)
+                    
+                } else {
+                    
+                    ForEach(myPets) { pet in
+                        
+                        NavigationLink(destination: PetDetailView(pet: pet)) {
+                            
+                            HStack(spacing: 15) {
+                                
+                                Image(systemName:
+                                        pet.petType == "Cat" ? "cat.fill":
+                                        pet.petType == "Dog" ? "dog.fill":
+                                        pet.petType == "Bird" ? "bird.fill": "pawprint.fill"
+                                )
                                 .font(.system(size: 30))
                                 .foregroundColor(primaryGreen)
-
-                            VStack(alignment: .leading, spacing: 5) {
-
-                                Text(pet.petName)
-                                    .font(.headline)
-                                    .foregroundColor(primaryGreen)
-
-                                Text(pet.petType)
-                                    .foregroundColor(.gray)
-
-                                Text(pet.petBreed)
-                                    .foregroundColor(.gray)
-
-                                Text(pet.petAge)
-                                    .font(.caption)
-                                    .foregroundColor(.secondary)
+                                
+                                VStack(alignment: .leading, spacing: 5) {
+                                    
+                                    Text(pet.petName)
+                                        .font(.headline)
+                                        .foregroundColor(primaryGreen)
+                                    
+                                    Text(pet.petType)
+                                        .foregroundColor(.gray)
+                                    
+                                    Text(pet.petBreed)
+                                        .foregroundColor(.gray)
+                                    
+                                    Text(pet.petAge)
+                                        .font(.caption)
+                                        .foregroundColor(.secondary)
+                                }
+                            }
+                            .padding(.vertical, 10)
+                        }
+                        .listRowBackground(cardColor)
+                    }
+                    .onDelete { indexSet in
+                        
+                        let currentPets = myPets
+                        
+                        for index in indexSet {
+                            let pet = currentPets[index]
+                            
+                            if booking.contains(where: {$0.pet.id == pet.id}){
+                                showAlert = true
+                            }else {
+                                modelContext.delete(pet)
                             }
                         }
-                        .padding(.vertical, 10)
-                    }
-                    .listRowBackground(cardColor)
-                }
-                .onDelete { indexSet in
-
-                    let currentPets = myPets
-
-                    for index in indexSet {
-                        modelContext.delete(currentPets[index])
                     }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(background)
         }
-        .navigationTitle("My Pets")
-        .scrollContentBackground(.hidden)
-        .background(background)
+    }
+        .tint(primaryGreen)
+        .alert("cannot delete pet", isPresented: $showAlert){
+            Button("OK": .cancel){}
+        }message: {
+            Text("this pet has a booking")
+        }
         .toolbar {
 
             ToolbarItem(placement: .topBarTrailing) {
 
                 NavigationLink(destination: AddPetView()) {
-
-                    Image(systemName: "plus")
-                        .foregroundColor(primaryGreen)
+                    HStack(spacing: 5){
+                        Image(systemName: "pawprint.fill")
+                        Image(systemName: "plus")
+                            .foregroundColor(primaryGreen)
+                    }
                 }
             }
         }

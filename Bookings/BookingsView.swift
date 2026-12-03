@@ -44,7 +44,7 @@ struct BookingsView: View {
             ZStack {
                 background
                     .ignoresSafeArea()
-                VStack{
+                VStack(alignment: .leading){
                     Text("Bookings")
                         .foregroundColor(primaryGreen)
                         .font(.system(.largeTitle, design: .serif))

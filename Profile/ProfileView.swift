@@ -33,62 +33,66 @@ struct ProfileView: View {
           : .white
       }
     var body: some View {
-        VStack{
+        ZStack{
+            background
+                .ignoresSafeArea()
+            VStack(alignment: .leading){
             Text("Profile")
                 .foregroundColor(primaryGreen)
                 .font(.system(.largeTitle, design: .serif))
                 .bold()
-                .padding(.horizontal, 20)
-        List {
-             Section(""){
-                 HStack{
-                     Image(systemName: "person.circle")
-                         .font(.system(size: 50))
-                     VStack(alignment: .leading, spacing: 5){
-                     if let user = users.first(where: { $0.email.lowercased() == loggedInEmail }) {
-                         Text(user.username)
-                     }
-                     Text(loggedInEmail)
-                         .foregroundColor(.secondary)
-                 }
-                }
-                .foregroundStyle(primaryGreen)
-            }
-            
-            Section("Manage Pets"){
-                NavigationLink(destination: MyPetsView()) {
+                
+            List {
+                Section(""){
                     HStack{
-                        Image(systemName: "pawprint.fill")
-                        Text("My Pets")
+                        Image(systemName: "person.circle")
+                            .font(.system(size: 50))
+                        VStack(alignment: .leading, spacing: 5){
+                            if let user = users.first(where: { $0.email.lowercased() == loggedInEmail }) {
+                                Text(user.username)
+                            }
+                            Text(loggedInEmail)
+                                .foregroundColor(.secondary)
+                        }
                     }
-                    
+                    .foregroundStyle(primaryGreen)
                 }
-                .foregroundStyle(primaryGreen)
-            }
-            NavigationLink(destination: SettingsView()) {
-                HStack{
-                    Image(systemName: "gearshape")
-                    Text("Settings")
+                
+                Section("Manage Pets"){
+                    NavigationLink(destination: MyPetsView()) {
+                        HStack{
+                            Image(systemName: "pawprint.fill")
+                            Text("My Pets")
+                        }
+                        
+                    }
+                    .foregroundStyle(primaryGreen)
                 }
-                .foregroundColor(primaryGreen)
-            }
-            Section{
-                Button("Logout") {
-                    isLoggedIn = false
-                    loggedInEmail = ""
+                NavigationLink(destination: SettingsView()) {
+                    HStack{
+                        Image(systemName: "gearshape")
+                        Text("Settings")
+                    }
+                    .foregroundColor(primaryGreen)
                 }
-                .foregroundColor(.red)
+                Section{
+                    Button("Logout") {
+                        isLoggedIn = false
+                        loggedInEmail = ""
+                    }
+                    .foregroundColor(.red)
+                }
+                Section{
+                    Text("PawSphere helps pet owners manage their pets, and find lost pets.")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                }
             }
-            Section{
-                Text("PawSphere helps pet owners manage their pets, and find lost pets.")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-            }
+            .scrollContentBackground(.hidden)
+    
         }
-        .scrollContentBackground(.hidden)
-        .background(background.ignoresSafeArea())
-        .tint(primaryGreen)
     }
+        .tint(primaryGreen)
     }
 }
 
