@@ -14,6 +14,7 @@ struct LostAndFoundView: View {
     @Query private var lostPets: [LostPet]
 
     @AppStorage("isDarkMode") private var isDarkMode = false
+    @State private var searchText = ""
     
     var background: Color {
           isDarkMode
@@ -32,7 +33,18 @@ struct LostAndFoundView: View {
           ? Color(red: 0.82, green: 0.78, blue: 0.73)
           : .white
       }
-    
+    var filteredPets: [LostPet] {
+        if searchText.isEmpty {
+            return lostPets
+        }
+        var result: [LostPet] = []
+        for pet in lostPets {
+            if pet.emirate.lowercased().contains(searchText.lowercased()) {
+                result.append(pet)
+            }
+        }
+        return result
+    }
     var body: some View {
         NavigationStack {
 
@@ -43,9 +55,32 @@ struct LostAndFoundView: View {
                     .foregroundStyle(primaryGreen)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal)
+                HStack{
+                    Image(systemName: "magnifyingglass")
+                    TextField("Search by emirate", text: $searchText)
+                        .textFieldStyle(RoundedBorderTextFieldStyle())
+                        .disableAutocorrection(true)
+                        .foregroundColor(.primary)
+                    if !searchText.isEmpty {
+                        Button{
+                            searchText = ""
+                        }label: {
+                            Image(systemName: "xmark.circle.fill")
+                                .foregroundStyle(.gray)
+                        }
+                    }
+                }
+                .padding(10)
+                .background(cardColor)
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+                .padding(.horizontal)
                 
                 if lostPets.isEmpty {
                     Text("No Lost Pets Found")
+                        .font(.system(size: 15))
+                        .foregroundStyle(.gray)
+                }else if filteredPets.isEmpty {
+                    Text("No Lost Pets Found in \"\(searchText)\"")
                         .font(.system(size: 15))
                         .foregroundStyle(.gray)
                 }
